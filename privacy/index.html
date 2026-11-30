@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy — Yurii Fokin</title>
-  <meta name="description" content="What yuryury.com records about visits: anonymous usage statistics with PostHog, stored in the EU. No cookies, nothing stored in your browser.">
+  <meta name="description" content="yuryury.com records nothing about visits: no analytics, no cookies, nothing stored in your browser.">
   <link rel="canonical" href="https://yuryury.com/privacy/">
   <meta name="theme-color" content="#06070A">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -46,44 +46,19 @@
   <main>
     <span class="code">Privacy</span>
     <h1>What this site records.</h1>
-    <p class="lead">This portfolio counts its visits with PostHog, to see which pages and which work get read. The count is anonymous: no cookies, nothing stored in your browser, nothing that tells who you are.</p>
+    <p class="lead">Nothing. This portfolio keeps no statistics about its visits: no analytics service, no cookies, nothing stored in your browser.</p>
 
-    <h2>Who handles it</h2>
-    <p>PostHog Inc. collects the statistics for this site. They are stored in the EU, in Frankfurt.</p>
-
-    <h2>What is recorded</h2>
-    <ul>
-      <li>the pages you view, and the page you came from (the referrer)</li>
-      <li>clicks on links and buttons, and where on the page clicks and the pointer land, for a heatmap</li>
-      <li>how far down a page you scroll and how long it stays open</li>
-      <li>browser and device type, screen size, language and time zone</li>
-      <li>how fast the page loads</li>
-    </ul>
-
-    <h2>Your IP address</h2>
-    <p>It is not stored. It is hashed together with your browser’s user agent and a salt that changes every day, only to count unique visitors per day, and then discarded.</p>
-
-    <h2>What is not done</h2>
-    <ul>
-      <li>no cookies, and nothing is saved in your browser’s storage</li>
-      <li>no session recordings</li>
-      <li>no identification: visits are not tied to a name, an account or a profile</li>
-      <li>no advertising, and the data is never sold</li>
-    </ul>
-
-    <h2>How long, and on what basis</h2>
-    <p>The statistics are kept for up to one year. The legal basis is legitimate interest (GDPR Art. 6(1)(f)): knowing which parts of this portfolio are read, with as little data as that takes.</p>
+    <h2>What the site still loads</h2>
+    <p>Everything comes from the site itself, except the fonts, which come from Google Fonts. Like any web server, Cloudflare, which hosts the site, sees the requests it serves; this site does not read or keep them.</p>
 
     <h2>Questions</h2>
     <p>The site is run by Yurii Fokin. Write to <a href="mailto:yuryuryury@icloud.com">yuryuryury@icloud.com</a>.</p>
 
-    <p class="updated">Updated 31 October 2026</p>
+    <p class="updated">Updated 30 November 2026</p>
   </main>
   <footer>
     <span>Portfolio · Yurii Fokin</span>
     <div><a href="mailto:yuryuryury@icloud.com">Email</a><a href="https://www.linkedin.com/in/yuryury/" target="_blank" rel="noopener">LinkedIn</a></div>
   </footer>
-  <!-- visit counts: nothing is fetched before the page has loaded; what they record: /privacy/ -->
-  <script>addEventListener('load', function () { var s = document.createElement('script'); s.src = '../assets/js/stats.js?v=4'; document.head.appendChild(s); });</script>
 </body>
 </html>
