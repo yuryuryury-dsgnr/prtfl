@@ -103,6 +103,10 @@ ul.plain li:first-child { border-top: 0; }
 .nda i { font: normal 500 10px/1 var(--mono); border: 1px solid var(--line); border-radius: 4px; padding: 4px 5px; }
 .hero-fig { margin: 7vh 0 0; border-radius: 18px; overflow: hidden; aspect-ratio: var(--ar, 2425 / 1364); max-width: 1240px; background: #1a1c22; will-change: opacity; }
 .hero-fig img { width: 100%; height: 100%; object-fit: cover; }
+/* a hero that plays: the poster holds the place, the film fades in over it once it has frames */
+.hero-media { position: relative; width: 100%; height: 100%; }
+.hero-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
+.hero-film.on { opacity: 1; }
 
 /* problem */
 .arrow { font-size: 22px; color: var(--muted); text-align: center; padding: 6px 0; }

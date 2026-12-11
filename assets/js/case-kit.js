@@ -646,6 +646,32 @@
       });
     }).catch(function (e) { console.error(e); });
   }
+  // ——— a hero that plays: the home card's film over its poster. The cut is the first one as wide as
+  // the figure is seen in device px; it loads when the figure is near, plays only while it is on the
+  // screen, and with reduced motion the poster stays
+  var film = document.querySelector('.hero-film[data-film]');
+  if (film && !reduce) {
+    var cuts = film.getAttribute('data-film').split(',').map(function (s) { s = s.trim().split(/\s+/); return { src: s[0], w: +s[1] }; });
+    var seenW = heroFig.getBoundingClientRect().width * Math.min(2, devicePixelRatio || 1), cut = cuts[cuts.length - 1];
+    for (var ci = 0; ci < cuts.length; ci++) if (cuts[ci].w >= seenW * 0.95) { cut = cuts[ci]; break; }
+    var filmIn = false, filmBlocked = false;
+    var filmPlay = function () {
+      if (!film.getAttribute('src')) film.src = cut.src;
+      var pr = film.play();
+      if (pr && pr.catch) pr.catch(function () { filmBlocked = true; });
+    };
+    film.addEventListener('playing', function () { film.classList.add('on'); });
+    new IntersectionObserver(function (es) {
+      filmIn = es[es.length - 1].isIntersecting;
+      if (filmIn) filmPlay(); else film.pause();
+    }, { rootMargin: '200px 0px' }).observe(heroFig);
+    // with autoplay off (a phone in Low Power Mode) the next touch starts it, inside the touch's own handler
+    var filmWake = function () { if (filmBlocked && filmIn) { filmBlocked = false; filmPlay(); } };
+    addEventListener('touchend', filmWake, { passive: true });
+    addEventListener('click', filmWake);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) film.pause(); else if (filmIn) filmPlay(); });
+  }
+
   window.__case = { env: env, lenis: lenis, measure: measure };
   if (window.Perf) Perf.info = function () { return 'scene ' + env.scene.toFixed(2) + '  hero ' + env.heroVis.toFixed(2) + (env.solid ? '  nav' : ''); };
 })();
