@@ -4,7 +4,7 @@
 //
 //   BKit({ cases, keys?, stops?, last?, renderer: { init(env) -> bool, load(tick) -> Promise,
 //          build(env), frame(env), setDpr?(env), coverAt(x, y) -> k | -1, workAt?(stage) -> bool,
-//          free?(stage) -> bool, coverRect?(k), coverImage?(k) } })
+//          free?(stage) -> bool, settleTo?(stage, dir) -> stage, coverRect?(k), coverImage?(k) } })
 //
 // keys and stops may be changed in place by build() (a new screen size, a new track): the shell
 // re-measures after every build and keeps the reader on the same stage.
@@ -39,7 +39,7 @@
     function out(c) { return c.external ? ' target="_blank" rel="noopener"' : ''; }
     if (list) list.innerHTML = CASES.map(function (c) {
       return (c.section ? '<li><h3>' + c.section + '</h3></li>' : '') +
-        '<li><a href="' + c.href + '"' + out(c) + '><b>' + c.name + '</b><span>' + c.line + '</span></a>' +
+        '<li><a href="' + c.href + '"' + out(c) + '><b>' + c.name + '</b><span>' + c.line + (c.badge ? ' ' + c.badge + '.' : '') + '</span></a>' +
         (c.links || []).map(function (l) { return ' <a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + ' ↗</a>'; }).join('') + '</li>';
     }).join('');
 
@@ -157,12 +157,18 @@
       // a stretch the renderer scrolls like a page is left where it is
       if (R.free && R.free(p)) return;
       if (Math.abs(p - Math.round(p)) < 0.02) return;
-      scrollToStage(Math.round(p), 0.7);
+      var to = R.settleTo ? R.settleTo(p, scrollDir) : Math.round(p);
+      // (a longer way takes a little longer)
+      scrollToStage(to, 0.7 + 0.5 * Math.max(0, Math.abs(to - p) - 0.5));
     }
     var settle, scheduleSettle = window.Perf ? Perf.whenStill(settleNow) : function () { clearTimeout(settle); settle = setTimeout(settleNow, 380); };
     // Lenis moves the window, so the window's own scroll event covers both
-    var lastScroll = -1e9;
-    addEventListener('scroll', function () { lastScroll = performance.now(); scheduleSettle(); }, { passive: true });
+    var lastScroll = -1e9, lastY = scrollY, scrollDir = 1;
+    addEventListener('scroll', function () {
+      lastScroll = performance.now();
+      if (scrollY !== lastY) { scrollDir = scrollY > lastY ? 1 : -1; lastY = scrollY; }
+      scheduleSettle();
+    }, { passive: true });
     addEventListener('keydown', function (e) {
       if (e.target.closest('input, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
       // Space on a focused button or link presses it, as anywhere else

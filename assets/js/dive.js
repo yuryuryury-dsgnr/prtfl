@@ -11,17 +11,18 @@
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>',
     web: '<svg class="web" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5S9.4 5.1 12 2.5z"/></svg>'
   };
+  var BADGE = 'Designed and developed with Claude Code';
   var CASES = [
     { img: 'assets/images/halliburton/halliburton-hero.webp', name: 'Data Marketplace · Halliburton', short: 'Halliburton', line: 'Cut data search from weeks to minutes', href: 'cases/halliburton/' },
     { img: 'assets/images/rebalancer/rebalancer-poster-flow3.jpg', film: ['assets/images/rebalancer/rebalancer-flow3-960.mp4', 'assets/images/rebalancer/rebalancer-flow3-1280.mp4', 'assets/images/rebalancer/rebalancer-flow3-1600.mp4'], filmW: [960, 1280, 1600], aspect: 16 / 10, name: 'Rebalancer', line: 'Built solo, shipped to App Store', href: 'cases/rebalancer/', links: [['App Store', 'https://apps.apple.com/app/id6767200669', IC.apple]] },
     { img: 'assets/images/dobrodoc/dobrodoc-cover-v3.webp', name: 'DobroDoc+', line: 'Cut booking time 40% in usability tests', href: 'cases/dobrodoc/', links: [['App Store', 'https://apps.apple.com/app/id1483029353', IC.apple], ['Google Play', 'https://play.google.com/store/apps/details?id=domus.dobrodoc', IC.play]] },
     { img: 'assets/images/dopas/dopas-cover-v3.webp', name: 'dopas.dp.ua', line: 'Launched from zero, now generating revenue', href: 'cases/dopas/', links: [['Website', 'https://www.dopas.dp.ua/', IC.web]] },
     // no case page yet: the film is the preview and the label goes to the live site.
-    // section: a title over the column from this case on; aspect: the plane keeps the film's own frame
+    // section: a title over the column from this case on; badge: a line in the picture's top right corner; aspect: the plane keeps the film's own frame
     { img: 'assets/images/ertori/ertori-poster-light.jpg', film: ['assets/images/ertori/ertori-film-light-720.mp4', 'assets/images/ertori/ertori-film-light-1080.mp4'], aspect: 16 / 9,
-      section: 'Indie projects', name: 'Ertori', line: 'All your apps and sites. One screen.', href: 'https://ertori.com/', external: true, cta: IC.web + 'Visit website ↗' },
+      section: 'Independent projects', badge: BADGE, name: 'Ertori', line: 'All your apps and sites. One screen.', href: 'https://ertori.com/', external: true, cta: IC.web + 'Visit website ↗' },
     // filmW: the cuts' widths, smallest first; the plane gets the first one as wide as it is seen
-    { img: 'assets/images/wobl/wobl-poster-keynote.jpg', film: ['assets/images/wobl/wobl-keynote-960.mp4', 'assets/images/wobl/wobl-keynote-1280.mp4', 'assets/images/wobl/wobl-keynote-1600.mp4'], filmW: [960, 1280, 1600], aspect: 16 / 10, name: 'Wobl: Party Games', short: 'Wobl', line: 'Fifteen party games for one phone.', href: 'https://apps.apple.com/app/id6792764513', external: true, cta: IC.apple + 'App Store ↗' }
+    { img: 'assets/images/wobl/wobl-poster-keynote.jpg', film: ['assets/images/wobl/wobl-keynote-960.mp4', 'assets/images/wobl/wobl-keynote-1280.mp4', 'assets/images/wobl/wobl-keynote-1600.mp4'], filmW: [960, 1280, 1600], aspect: 16 / 10, badge: BADGE, name: 'Wobl: Party Games', short: 'Wobl', line: 'Fifteen party games for one phone.', href: 'https://apps.apple.com/app/id6792764513', external: true, cta: IC.apple + 'App Store ↗' }
   ];
   var N = CASES.length;
   var PALETTE = ['#F2D3A0', '#E7A96B', '#C96B4B', '#8E3B46', '#4B3A5C', '#2F5D7C', '#3E9C9C', '#9ED8C8'];
@@ -30,8 +31,8 @@
   var TOP = 2, END = 3, LAST = 4;
   // where things sit along the flight
   var Z_STRATA_FRONT = -1300, Z_STRATA_BACK = -2300, BLOCK_X = 900;
-  // where the column hangs
-  var Z_COL = -5200;
+  // where the column hangs: not far behind the block, so the work is there as soon as the camera is through it
+  var Z_COL = -4000;
 
   // past the last case the page keeps scrolling the same way, one to one, down to the planet below it
   var END_RUN = 1;
@@ -65,7 +66,7 @@
     var top = -(H * 0.5 - H * topAt) / k + ch / 2, bottom = y + (H * 0.74 - H * 0.5) / k;
     COL.cw = cw; COL.ch = ch; COL.gap = gap; COL.d = d; COL.top = top; COL.bottom = bottom; COL.run = (top - bottom) * k / H;
     // the scroll track, in screens: to the block, through it to the work, down the work, on to the planet
-    var RUNS = [1.2, 1.7, COL.run, END_RUN], pos = 0.12;
+    var RUNS = [1.2, 1.1, COL.run, END_RUN], pos = 0.12;
     keys.length = 0; stops.length = 0;
     keys.push([0, 0], [pos, 0]); stops.push(0);
     RUNS.forEach(function (r, i) {
@@ -186,7 +187,7 @@
     'void main(){',
     '  vec3 p = aPos; p.z += uLift;',
     '  vec4 v = uView * vec4(p, 1.0); float d = -v.z;',
-    '  vFog = exp(-max(d - uFocus, 0.0) / 1500.0) * smoothstep(uNear * 0.3, uNear * 0.9, d);',
+    '  vFog = exp(-max(d - uFocus, 0.0) / 3200.0) * smoothstep(uNear * 0.3, uNear * 0.9, d);',
     '  vUv = aUv; gl_Position = uProj * v;',
     '}'
   ].join('\n');
@@ -204,7 +205,7 @@
     '}'
   ].join('\n');
 
-  var gl, prog, qprog, U = {}, QU = {}, A = {}, buffers = {}, count = 0, F = 800, images = [], films = [], planes = [];
+  var gl, prog, qprog, U = {}, QU = {}, A = {}, buffers = {}, count = 0, F = 800, images = [], films = [], planes = [], badges = [];
   var view = new Float32Array(16), proj = new Float32Array(16);
   var ATTRS = [['aPos', 3], ['aCol', 3], ['aInfo', 4], ['aAlt', 3]];
   var PAL = PALETTE.map(function (h) { return BKit.hex(h); });
@@ -263,14 +264,23 @@
   }
   var hintAt = -1;
 
-  // the column comes up out of the dark after the dive; from then on it scrolls away like a page
-  function shown(stage) { return smooth((stage - 1.45) / 0.45); }
+  // the column comes up out of the dark while the camera is still in the block; from then on it scrolls away like a page
+  function shown(stage) { return smooth((stage - 1.34) / 0.26); }
   // every case can be opened the whole time the column is up
   function openable(stage) { return shown(stage) > 0.9; }
 
   var renderer = {
     init: function () {
       if (!this.initGL()) return false;
+      // a badge lies on its picture: placed each frame, never in the way of a click
+      // (the plain list says the same words, so a screen reader hears them once)
+      var work = document.getElementById('capWork');
+      badges = CASES.map(function (c) {
+        if (!c.badge) return null;
+        var el = document.createElement('span'); el.className = 'badge'; el.textContent = c.badge;
+        el.setAttribute('aria-hidden', 'true');
+        work.appendChild(el); return el;
+      });
       return true;
     },
     // after the GL context was lost and given back: everything on the GPU is made again
@@ -611,6 +621,16 @@
         tg.x = blx; tg.y = by; tg.w = brx - blx; tg.top = y0; tg.o = vis * smooth((by - bar0) / (bar1 - bar0));
       }
       env.tags = tags;
+      // a badge keeps to its picture's top right corner, lifted with it, and goes under the bar as the picture does
+      if (this.badgeH == null) this.badgeH = badges.reduce(function (h, el) { return el ? el.offsetHeight : h; }, 0);
+      var inset = env.mobile ? 10 : 14;
+      for (k = 0; k < N; k++) {
+        if (!badges[k]) continue;
+        var tr = this.cases[k].corners[1], bo = 0;
+        if (rects[k].ok && project(tr[0], tr[1], tr[2] + env.hov[k] * 22, W, H)) bo = vis * smooth((PT.y + inset + this.badgeH / 2 - bar0) / (bar1 - bar0));
+        css(badges[k], 'opacity', bo.toFixed(3)); css(badges[k], 'visibility', bo > 0.01 ? '' : 'hidden');
+        if (bo > 0.01) css(badges[k], 'transform', 'translate(' + (PT.x - inset).toFixed(1) + 'px,' + (PT.y + inset).toFixed(1) + 'px) translateX(-100%)');
+      }
       for (k = 0; k < N; k++) if (films[k]) this.film(k, vis, H);
       // the closing words ride up with the planet, as one block of the page (translate: the shell owns transform)
       var capEnd = this.capEnd || (this.capEnd = document.querySelector('.cap-end'));
@@ -622,7 +642,7 @@
         var at = stage < 0.05 ? 0 : stage > LAST - 0.02 ? 2 : 1;
         if (at !== hintAt) { hintAt = at; hint.say(at); hint.el.classList.toggle('is-back', at === 2); }
         // and not on a phone on its side at the end, where the closing words come down to the bottom edge
-        var overCases = stage > 1.6 && stage < END + 0.4, overEnd = H < 500 && stage > END;
+        var overCases = stage > 1.4 && stage < END + 0.4, overEnd = H < 500 && stage > END;
         css(hint.el, 'opacity', env.go < 0 && !overCases && !overEnd ? '1' : '0');
       }
       // the section title is the top of the column: it scrolls away with it, fading out under the bar
@@ -647,6 +667,8 @@
       }
     },
     workAt: function (stage) { return openable(stage); },
+    // let go of past the block, the flight goes on the way it was going rather than back to the block
+    settleTo: function (stage, dir) { return stage > 1 && stage < TOP ? (dir > 0 ? TOP : 1) : Math.round(stage); },
     // from the column to the end the scroll is a page's: nothing settles it and the picture keeps up with it
     free: function (stage) { return stage > TOP - 0.03; },
     coverRect: function (k) { var r = rects[k]; return { x: r.x, y: r.y, w: r.w, h: r.h }; },
