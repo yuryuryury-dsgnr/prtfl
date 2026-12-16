@@ -2,6 +2,8 @@
 // greeting, turning slowly. One scroll does it all: the letters pour down into the block while the camera
 // flies to it and through it, and the work floats up out of it into place, one under another as on the live home. There is no
 // stop on the way, and no empty stretch after the block. From the work on the page scrolls like a page.
+// Dive III (lab/dive-3) is the same page with Depth's way in: window.DIVE = { through: true } keeps the letters whole,
+// the camera flies up to the name and through it, and the block comes up out of the dark behind it.
 // A copy of assets/js/dive.js (the live home), on the same shell (bkit.js); ?cols=2 hangs the work two to a row.
 (function () {
   // the live projects' marks, the same as on the case pages' buttons
@@ -29,7 +31,8 @@
   // heading for (see heading()). Between 2 and 3 the work scrolls like a page: no stops, nothing settles there
   var TOP = 2, END = 3, LAST = 4;
   // the flight from the greeting to the work, in screens of scroll
-  var FLIGHT = 1.45;
+  var THROUGH = !!(window.DIVE && window.DIVE.through);
+  var FLIGHT = THROUGH ? 1.7 : 1.45;
   // past the last case the page keeps scrolling the same way, one to one, down to the planet below it
   var END_RUN = 1;
   // the block: how wide (from its middle), where its front and back faces are, and how far down it hangs;
@@ -118,7 +121,7 @@
   layout(innerWidth, window.Perf ? Perf.vh() : innerHeight, upright(innerWidth, window.Perf ? Perf.vh() : innerHeight));
 
   var VS = [
-    'precision highp float;',
+    (THROUGH ? '#define THROUGH\n' : '') + 'precision highp float;',
     'attribute vec3 aPos; attribute vec3 aCol; attribute vec4 aInfo; attribute vec3 aAlt;',
     'uniform mat4 uView, uProj; uniform float uT, uDpr, uFocus, uF, uNear, uMaxSize, uIn, uStage, uFly, uScroll, uDim;',
     'uniform vec2 uRes, uMouse; uniform float uMouseOn; uniform vec3 uWave, uGlobe; uniform vec2 uGlobeRot; uniform vec4 uTurn;',
@@ -135,6 +138,12 @@
     '    float inn = clamp(uIn * 1.6 - rnd2 * 0.6, 0.0, 1.0); inn = 1.0 - pow(1.0 - inn, 3.0);',
     '    vec3 letter = aAlt + vec3(sin(uT * 0.8 + rnd * 6.28), cos(uT * 0.7 + rnd2 * 6.28), 0.0) * 1.4;',
     '    letter += vec3((rnd - 0.5) * uRes.x * 1.3, (rnd2 - 0.5) * uRes.y * 1.3, (rnd - rnd2) * 500.0) * (1.0 - inn);',
+    // (Dive III: the name stays as it is; its grains grow and open into soft discs as the camera reaches it)
+    '  #ifdef THROUGH',
+    '    p = letter; col = vec3(0.82, 0.86, 0.95) * (0.55 + 0.45 * rnd) * uDim;',
+    '    float open = smoothstep(0.4, 0.66, uStage); col *= mix(1.0, 1.25, open);',
+    '    base = mix(1.7, 1.15, smoothstep(0.1, 0.5, uStage)); bk = open; intro = 1.0; vSoft = 1.0 - open;',
+    '  #else',
     '    float t = clamp((clamp(uStage * 1.05, 0.0, 1.0) - rnd2 * 0.4) / 0.6, 0.0, 1.0); t = t * t * (3.0 - 2.0 * t);',
     '    vec3 strat = aPos; strat.y += sin(strat.x * 0.004 + uT * 0.5 + grp) * 5.0; strat = turn(strat);',
     '    p = mix(letter, strat, t);',
@@ -145,12 +154,16 @@
     // (dimmed by their number, as Matter does, so many overlapping grains stay grey rather than burn white)
     '    col = mix(vec3(0.82, 0.86, 0.95) * (0.55 + 0.45 * rnd) * uDim, aCol, t);',
     '    base = mix(1.7, base, t); bk = t; intro = 1.0; vSoft = 1.0 - t;',
+    '  #endif',
     '  }',
     '  else if (kind < 2.5) {',
     // the rest of the block is there from the start, far off behind the greeting: small sharp grains, without
     // the bokeh or the dark that distance brings; it comes up to full light as the camera nears it
     '    p.y += sin(p.x * 0.004 + uT * 0.5 + grp) * 5.0; p = turn(p);',
     '    a0 = mix(uTurn.w * smoothstep(0.35, 1.0, uIn), 1.0, near); bk = near; fog = mix(9000.0, 1300.0, near);',
+    '  #ifdef THROUGH',
+    '    a0 = smoothstep(0.42, 0.95, uStage); bk = near * 0.3; fog = 2600.0;',
+    '  #endif',
     '  }',
     '  else if (kind < 3.5) {',
     '    a0 = smoothstep(2.95, 3.35, uStage);',
@@ -440,6 +453,8 @@
       }
       var globe = touch ? Math.round(Math.min(mobile ? 7000 : 16000, 7000 * Math.pow(gr / 145, 2))) : mobile ? 7000 : 16000;
       var stars = mobile ? 3000 : 9000, extra = mobile ? 7000 : 26000, dust = mobile ? 700 : 2600;
+      // without the letters pouring into it the block needs grains of its own
+      if (THROUGH) extra += Math.round((mobile ? 20000 : 70000) * (H < 500 ? 0.1 : 1));
       count = stars + names + extra + dust + globe;
       // straight into the arrays the GPU takes, no lists growing on the way
       var P = new Float32Array(count * 3), C = new Float32Array(count * 3), I = new Float32Array(count * 4), L2 = new Float32Array(count * 3), n = 0;
@@ -535,6 +550,17 @@
         // moves on to stand as far from the planet as a desktop's does (or the planet blurs into a glowing ball)
         { s: LAST, e: [0, yEnd, zCam], t: [0, yEnd, Z_GLOBE], f: touch ? F * 1.26 : COL.d }
       ];
+      // Dive III: up to the name and through it first, then on to the block
+      if (THROUGH) {
+        // the middle of the name, whichever way it is set on this screen
+        var top = 1e9, low = -1e9, ny;
+        for (i = 1; i < g.length; i += 2) { if (g[i] < top) top = g[i]; if (g[i] > low) low = g[i]; }
+        ny = H / 2 - (top + low) / 2;
+        stations.splice(1, 2,
+          { s: TOP / 4, e: [0, ny, 170], t: [0, ny * 0.7, -900], f: 1300 },
+          { s: TOP / 2, e: [-side, by + 330, zf + 900], t: [0, by - 150, zf - 400], f: 1300 },
+          { s: TOP * 3 / 4, e: [20, by - 110, zf - 120], t: [0, by - 130, Z_COL], f: 800 });
+      }
       this.stations = stations;
       this.yEnd = yEnd;
       this.rot = this.rot || 0;
@@ -554,7 +580,7 @@
       var f = Math.max(0, Math.min(1, (sE - S[i].s) / (S[i + 1].s - S[i].s)));
       // a spline through the dive, ending at the top of the column (no point past it, so no overshoot);
       // from there straight from station to station
-      var iRow = 3, e = E, t = T;
+      var iRow = THROUGH ? 4 : 3, e = E, t = T;
       var s0 = S[Math.max(0, i - 1)], s1 = S[Math.min(iRow, i)], s2 = S[Math.min(iRow, i + 1)], s3 = S[Math.min(iRow, i + 2)];
       if (i < iRow) { catmull(e, s0.e, s1.e, s2.e, s3.e, f); catmull(t, s0.t, s1.t, s2.t, s3.t, f); }
       else { lerp3(e, S[i].e, S[i + 1].e, f); lerp3(t, S[i].t, S[i + 1].t, f); }
