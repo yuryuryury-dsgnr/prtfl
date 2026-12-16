@@ -70,16 +70,6 @@
     /* a phone: lower and slimmer, clear of the greeting and of the closing words */
     @media (max-width: 760px) { .scroll-hint[data-hint] { bottom: 12px; padding-top: 4px; padding-bottom: 4px; } }
 
-    /* a section's name, where the next screen has "Selected work" */
-    .cap-layers { left: var(--pad); top: clamp(76px, 11vh, 104px); }
-    .cap-layers h2 { font-size: clamp(22px, 2.4vw, 32px); font-weight: 600; letter-spacing: -0.035em; }
-    .dive-labels { position: fixed; inset: 0; z-index: 9; pointer-events: none; }
-    .fl { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 10px; font: 500 11px/1 var(--mono); white-space: nowrap; opacity: 0; will-change: transform, opacity; }
-    .fl i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px rgba(6,7,10,.6), 0 0 16px currentColor; flex: 0 0 auto; }
-    .fl span { color: var(--fg); background: rgba(6,7,10,.86); padding: 5px 8px; border-radius: 5px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-    .fl b { font-weight: 500; color: rgba(238,240,246,.74); }
-    @media (max-width: 760px) { .fl b { display: none; } }
-
     .cap-work { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
     .cap-work .work-title { position: absolute; left: var(--pad); top: clamp(76px, 11vh, 104px); font-size: clamp(22px, 2.4vw, 32px); font-weight: 600; letter-spacing: -0.035em; }
     /* a later section's title over its first picture; the renderer moves it with the column */
@@ -120,7 +110,6 @@
     /* a phone on its side: the words get smaller and lower, out of the way of the greeting and the planet */
     @media (max-height: 500px) and (orientation: landscape) {
       .cap-hero { bottom: 72px; max-width: 74%; } .cap-hero p { font-size: 14px; }
-      .fl { font-size: 10px; } .fl span { padding: 4px 7px; }
       .cap-end { bottom: 24px; } .cap-end h2 { font-size: 26px; } .cap-end .row { margin-top: 14px; } .cap-end .top { margin-top: 12px; }
     }
     .cap-end .row a { border-bottom: 1px solid rgba(238,240,246,.35); transition: border-color .2s; }
@@ -142,7 +131,7 @@
     /* the page in plain words: what a screen reader (and a search engine) reads; it is the page itself without WebGL */
     .fallback { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .no-gl .fallback { position: relative; z-index: 15; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; padding: 120px var(--pad); max-width: 900px; }
-    .no-gl .track, .no-gl .meter, .no-gl .cap, .no-gl #gl, .no-gl .loading, .no-gl .dive-labels { display: none; }
+    .no-gl .track, .no-gl .meter, .no-gl .cap, .no-gl #gl, .no-gl .loading { display: none; }
     .fallback h1 { font-size: clamp(40px, 7vw, 88px); font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
     .fallback > p { margin-top: 20px; font-size: 18px; color: rgba(238,240,246,.8); }
     .fallback ul { list-style: none; margin-top: 56px; border-top: 1px solid rgba(238,240,246,.12); }
@@ -150,8 +139,6 @@
     .fallback li b { font-size: 20px; font-weight: 600; }
     .fallback li span { color: var(--muted); }
     .fallback li h3 { margin-top: 40px; padding-bottom: 14px; border-bottom: 1px solid rgba(238,240,246,.12); font-size: 18px; font-weight: 600; }
-    .fallback h2 { margin-top: 56px; font-size: 22px; font-weight: 600; }
-    .fallback .skills { margin-top: 16px; } .fallback .skills li { padding: 12px 0; border-bottom: 1px solid rgba(238,240,246,.12); color: rgba(238,240,246,.8); }
     /* with the scene up, the privacy link is in the closing words; this one is for the page without WebGL,
        and stays out of the keyboard's way while the plain page is hidden */
     .fallback .legal { display: none; }
@@ -176,9 +163,8 @@
 
   <nav class="meter" id="meter" aria-label="Sections">
     <button data-stage="0">00 · Hello</button>
-    <button data-stage="1">01 · Skills</button>
-    <button data-stage="2">02 · Work</button>
-    <button data-stage="4">03 · Contact</button>
+    <button data-stage="2">01 · Work</button>
+    <button data-stage="4">02 · Contact</button>
   </nav>
 
   <section class="cap cap-hero" data-cap="0">
@@ -186,11 +172,6 @@
     <p>I'm a Senior Product Designer. Most recently Lead Product Designer at DXC Luxoft, on <a href="cases/halliburton/">Halliburton</a>'s data platform, building through an AI-native design-to-code pipeline.</p>
   </section>
   <div class="scroll-hint" data-hint data-drive data-fit data-mouse="scroll down|keep scrolling|scroll up" data-touch="scroll down|keep scrolling|scroll up"></div>
-
-  <section class="cap cap-layers" data-cap="1">
-    <h2>Skills</h2>
-  </section>
-  <div class="dive-labels" id="diveLabels" aria-hidden="true"></div>
 
   <section class="cap cap-work" data-cap="2-4" id="capWork"><h2 class="work-title">Selected work</h2></section>
 
@@ -208,16 +189,6 @@
     <h1>Hi! I'm Yurii.</h1>
     <p>I'm a Senior Product Designer. Most recently Lead Product Designer at DXC Luxoft, on Halliburton's data platform, building through an AI-native design-to-code pipeline.</p>
     <ul id="fallbackList"></ul>
-    <h2>Skills</h2>
-    <ul class="skills">
-      <li>Discovery &amp; Research — interviews, usability testing, CJM, IA</li>
-      <li>Market analysis — competitors, comparative analysis, SWOT</li>
-      <li>Wireframes and mockups — lo-fi &amp; hi-fi prototypes</li>
-      <li>Design system architecture — variables, tokens, components, layouts</li>
-      <li>Design team management — hiring, mentoring, 1-to-1s, Scrum</li>
-      <li>Web and app development — shipped to the App Store with Claude Code</li>
-      <li>Analytics — Amplitude, Mixpanel, Hotjar, PostHog, Maze</li>
-    </ul>
     <p class="legal"><a href="privacy/">Privacy</a></p>
   </main>
 
@@ -227,6 +198,6 @@
   <script src="assets/js/hint.js?v=7"></script>
   <script src="assets/js/handoff.js?v=7"></script>
   <script src="assets/js/bkit.js?v=27"></script>
-  <script src="assets/js/dive.js?v=65"></script>
+  <script src="assets/js/dive.js?v=66"></script>
 </body>
 </html>

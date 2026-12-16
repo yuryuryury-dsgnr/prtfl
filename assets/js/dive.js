@@ -25,19 +25,7 @@
   ];
   var N = CASES.length;
   var PALETTE = ['#F2D3A0', '#E7A96B', '#C96B4B', '#8E3B46', '#4B3A5C', '#2F5D7C', '#3E9C9C', '#9ED8C8'];
-  // the skills, one to a layer, top to bottom (words from the CV).
-  // They hang in one column on the block's left: pinned at the same x, the layers' waves move them all
-  // alike, so they stay in order and never run into each other
-  var LABELS = [
-    { layer: 0, text: 'Discovery & Research', note: 'Interviews, usability testing, CJM, IA' },
-    { layer: 1, text: 'Market analysis', note: 'Competitors, comparative analysis, SWOT' },
-    { layer: 2, text: 'Wireframes and mockups', note: 'Lo-fi & hi-fi prototypes' },
-    { layer: 3, text: 'Design system architecture', note: 'Variables, tokens, components, layouts' },
-    { layer: 4, text: 'Design team management', note: 'Hiring, mentoring, 1-to-1s, Scrum' },
-    { layer: 5, text: 'Web and app development', note: 'Shipped to the App Store with Claude Code' },
-    { layer: 6, text: 'Analytics', note: 'Amplitude, Mixpanel, Hotjar, PostHog, Maze' }
-  ], LABEL_X = -0.42;
-  // stages: 0 hello · 1 layers · 2 the top of the work · 3 its bottom · 4 contact.
+  // stages: 0 hello · 1 the block · 2 the top of the work · 3 its bottom · 4 contact.
   // Between 2 and 3 the column scrolls like a page: no stops, nothing settles there
   var TOP = 2, END = 3, LAST = 4;
   // where things sit along the flight
@@ -76,14 +64,13 @@
     var topAt = Math.max(0.22, 120 / H);
     var top = -(H * 0.5 - H * topAt) / k + ch / 2, bottom = y + (H * 0.74 - H * 0.5) / k;
     COL.cw = cw; COL.ch = ch; COL.gap = gap; COL.d = d; COL.top = top; COL.bottom = bottom; COL.run = (top - bottom) * k / H;
-    // the scroll track, in screens: a short hold where a shape is read, none from the column on
-    var RUNS = [1.2, 1.7, COL.run, END_RUN], HOLDS = [0.45, 0, 0], pos = 0.12;
+    // the scroll track, in screens: to the block, through it to the work, down the work, on to the planet
+    var RUNS = [1.2, 1.7, COL.run, END_RUN], pos = 0.12;
     keys.length = 0; stops.length = 0;
     keys.push([0, 0], [pos, 0]); stops.push(0);
     RUNS.forEach(function (r, i) {
       pos += r; keys.push([pos, i + 1]);
       stops.push(pos);
-      if (i + 1 < LAST && HOLDS[i]) { pos += HOLDS[i]; keys.push([pos, i + 1]); }
     });
     keys.forEach(function (kk) { kk[0] /= pos; });
     for (var i = 1; i < stops.length; i++) stops[i] /= pos;
@@ -217,7 +204,7 @@
     '}'
   ].join('\n');
 
-  var gl, prog, qprog, U = {}, QU = {}, A = {}, buffers = {}, count = 0, F = 800, images = [], films = [], planes = [], labels = [];
+  var gl, prog, qprog, U = {}, QU = {}, A = {}, buffers = {}, count = 0, F = 800, images = [], films = [], planes = [];
   var view = new Float32Array(16), proj = new Float32Array(16);
   var ATTRS = [['aPos', 3], ['aCol', 3], ['aInfo', 4], ['aAlt', 3]];
   var PAL = PALETTE.map(function (h) { return BKit.hex(h); });
@@ -252,7 +239,7 @@
     PT.x = (q[0] * vx / cw * 0.5 + 0.5) * W; PT.y = (1 - (q[5] * vy / cw * 0.5 + 0.5)) * H;
     return true;
   }
-  // the strata's layer boundaries, shared by the points and the labels pinned to them
+  // the strata's layer boundaries
   function yb(L, x, z) {
     return -80 - L * 44 + Math.sin(x * 0.004 + L * 0.7) * 16 + Math.sin(z * 0.005 + L) * 12 + Math.cos((x + z) * 0.002) * 9;
   }
@@ -284,13 +271,6 @@
   var renderer = {
     init: function () {
       if (!this.initGL()) return false;
-      var wrap = document.getElementById('diveLabels');
-      labels = LABELS.map(function (l) {
-        var el = document.createElement('div'); el.className = 'fl'; el.style.color = PALETTE[l.layer];
-        el.setAttribute('aria-hidden', 'true');
-        el.innerHTML = '<i></i><span>' + l.text + ' <b>· ' + l.note + '</b></span>';
-        wrap.appendChild(el); return el;
-      });
       return true;
     },
     // after the GL context was lost and given back: everything on the GPU is made again
@@ -408,7 +388,6 @@
       F = H * 0.96;
       layout(W, H, up);
       this.up = up;
-      this.labelX = null;
       // the greeting, each point with a place waiting for it in the strata; exactly as many grains
       // as Matter draws its greeting with on this screen, scattered as Matter scatters them
       var g = BKit.greeting(W, H, up), gn = g.length / 2, names = matterCount(W, H, up);
@@ -613,27 +592,6 @@
       }
       if (drew) { gl.disableVertexAttribArray(QU.aPos); gl.disableVertexAttribArray(QU.aUv); }
 
-      // the skills, on the block's front face: a column under the headline's left edge, running from the
-      // middle of the top layer to the middle of the last one at an even step (the layers' own thickness
-      // varies with their waves); once they have faded they are left alone
-      var near = Math.max(0, 1 - Math.abs(stage - 1) / 0.35);
-      if (near > 0 || this.labelsUp) {
-        this.labelsUp = near > 0;
-        var lx = LABEL_X * BLOCK_X * 2 * (this.up ? 0.3 : 1), nl = LABELS.length;
-        var top = LABELS[0].layer, bot = LABELS[nl - 1].layer;
-        var seen = project(lx, (yb(top, lx, Z_STRATA_FRONT) + yb(top + 1, lx, Z_STRATA_FRONT)) / 2, Z_STRATA_FRONT + 2, W, H), y0 = PT.y;
-        seen = seen && project(lx, (yb(bot, lx, Z_STRATA_FRONT) + yb(bot + 1, lx, Z_STRATA_FRONT)) / 2, Z_STRATA_FRONT + 2, W, H);
-        var y1 = PT.y, colX = this.labelX == null ? (this.labelX = document.querySelector('.cap-layers').offsetLeft) : this.labelX;
-        // a short screen has a thin block: the labels keep their own room, and the column stays on the screen
-        var step = Math.max((y1 - y0) / (nl - 1), 21);
-        y0 = Math.min(y0, H - 28 - step * (nl - 1)); y1 = y0 + step * (nl - 1);
-        for (k = 0; k < nl; k++) {
-          var el = labels[k];
-          css(el, 'opacity', seen ? Math.max(0, Math.min(1, near * 2 - k * 0.1)).toFixed(3) : '0');
-          if (seen) css(el, 'transform', 'translate(' + colX + 'px,' + (y0 + (y1 - y0) * k / (nl - 1) - 10).toFixed(1) + 'px)');
-        }
-      }
-
       // where each case is on screen now, for the hit test, the hand-off and its label;
       // a label fades out under the bar, as its picture does
       var bar0 = env.mobile ? 58 : 64, bar1 = env.mobile ? 104 : 120;
@@ -663,11 +621,9 @@
       if (hint) {
         var at = stage < 0.05 ? 0 : stage > LAST - 0.02 ? 2 : 1;
         if (at !== hintAt) { hintAt = at; hint.say(at); hint.el.classList.toggle('is-back', at === 2); }
-        // and not where it would sit on the skills, where they fill a short screen, nor on a phone on its
-        // side at the end, where the closing words come down to the bottom edge
-        var overCases = stage > 1.6 && stage < END + 0.4, overSkills = H < 560 && Math.abs(stage - 1) < 0.45,
-          overEnd = H < 500 && stage > END;
-        css(hint.el, 'opacity', env.go < 0 && !overCases && !overSkills && !overEnd ? '1' : '0');
+        // and not on a phone on its side at the end, where the closing words come down to the bottom edge
+        var overCases = stage > 1.6 && stage < END + 0.4, overEnd = H < 500 && stage > END;
+        css(hint.el, 'opacity', env.go < 0 && !overCases && !overEnd ? '1' : '0');
       }
       // the section title is the top of the column: it scrolls away with it, fading out under the bar
       var title = this.title || (this.title = document.querySelector('.work-title'));
