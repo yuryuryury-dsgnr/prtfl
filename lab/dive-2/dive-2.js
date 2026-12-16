@@ -1,8 +1,8 @@
 // Dive II: the home page's flight, made short. The block of strata already hangs far off behind the
 // greeting, turning slowly. One scroll does it all: the letters pour down into the block while the camera
-// flies to it and through it, and the work floats up out of it into place, two to a row. There is no
+// flies to it and through it, and the work floats up out of it into place, one under another as on the live home. There is no
 // stop on the way, and no empty stretch after the block. From the work on the page scrolls like a page.
-// A copy of assets/js/dive.js (the live home), on the same shell (bkit.js); ?cols=1 hangs the work in one column.
+// A copy of assets/js/dive.js (the live home), on the same shell (bkit.js); ?cols=2 hangs the work two to a row.
 (function () {
   // the live projects' marks, the same as on the case pages' buttons
   var IC = {
@@ -37,7 +37,7 @@
   var BLOCK = { x: 900, zf: 0, zb: 0, y: 0 }, Z_CAM = 0, Z_COL = 0;
   // how bright the block is while it is far off (a phone on its side has no room for it under the greeting)
   var FAR_LIT = 1;
-  var ONE = /[?&]cols=1\b/.test(location.search);
+  var TWO = /[?&]cols=2\b/.test(location.search);
   // The work's layout and the scroll track, for a screen size. It is worked out before the shell
   // measures the track (and again for a new size) so the scroll through the work can be one to one:
   // a screen of scroll moves it a screen. keys and stops are changed in place: the shell holds them
@@ -46,9 +46,10 @@
     if (laid === W + 'x' + H + mob) return;
     laid = W + 'x' + H + mob;
     var F0 = H * 0.96, k = mob ? 1 : 0.8, gx = 28; // k: world to screen where the work is read
-    // two to a row where each is still wide enough for its whole label, otherwise one under another
+    // one under another, as wide as on the live home (a tablet has room for them wider); two to a row only when
+    // asked for, and where each is still wide enough for its whole label
     var pw = Math.min(W * 0.82, W >= 1100 ? W - 340 : W, Math.max(1240, W * 0.6), H * 0.5 * 3.2 + gx), cols = 2;
-    if (mob || ONE || (pw - gx) / 2 < 440) { cols = 1; pw = mob ? W * 0.92 : Math.min(W < 1100 ? W - 270 : W * 0.5, H * 0.62 * 1.6); }
+    if (mob || !TWO || (pw - gx) / 2 < 440) { cols = 1; pw = mob ? W * 0.92 : Math.min(W < 1100 ? W - 270 : W * 0.46, H * 0.62 * 1.6); }
     COL.cols = cols; COL.gw = pw / k; COL.d = F0 / k;
 
     // the block is a phone's size on a phone, and hangs where the greeting leaves room for it, a little
@@ -76,7 +77,7 @@
     }
     for (var c = 0; c < N; c++) {
       if (row.length === cols || row.length && CASES[c].section) hang();
-      if (c && CASES[c].section) y -= (mob ? 64 : 84) / k;
+      if (c && CASES[c].section) y -= (mob ? 76 : cols > 1 ? 84 : 116) / k;
       row.push({ k: c, a: CASES[c].aspect || (mob ? 1.3 : 1.6) });
     }
     hang();
