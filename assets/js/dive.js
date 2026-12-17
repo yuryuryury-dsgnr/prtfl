@@ -11,7 +11,7 @@
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>',
     web: '<svg class="web" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5S9.4 5.1 12 2.5z"/></svg>'
   };
-  var BADGE = 'Designed and developed with Claude Code';
+  var BADGE = 'Solo designed with Claude Code';
   var CASES = [
     { img: 'assets/images/halliburton/halliburton-hero.webp', name: 'Data Marketplace · Halliburton', short: 'Halliburton', line: 'Cut data search from weeks to minutes', href: 'cases/halliburton/' },
     { img: 'assets/images/rebalancer/rebalancer-poster-flow3.jpg', film: ['assets/images/rebalancer/rebalancer-flow3-960.mp4', 'assets/images/rebalancer/rebalancer-flow3-1280.mp4', 'assets/images/rebalancer/rebalancer-flow3-1600.mp4'], filmW: [960, 1280, 1600], aspect: 16 / 10, name: 'Rebalancer', line: 'Built solo, shipped to App Store', href: 'cases/rebalancer/', links: [['App Store', 'https://apps.apple.com/app/id6767200669', IC.apple]] },
@@ -20,7 +20,7 @@
     // no case page yet: the film is the preview and the label goes to the live site.
     // section: a title over the column from this case on; badge: a line in the picture's top right corner; aspect: the plane keeps the film's own frame
     { img: 'assets/images/ertori/ertori-poster-light.jpg', film: ['assets/images/ertori/ertori-film-light-720.mp4', 'assets/images/ertori/ertori-film-light-1080.mp4'], aspect: 16 / 9,
-      section: 'Independent projects', badge: BADGE, name: 'Ertori', line: 'All your apps and sites. One screen.', href: 'https://ertori.com/', external: true, cta: IC.web + 'Visit website ↗' },
+      section: 'Own projects', badge: BADGE, name: 'Ertori', line: 'All your apps and sites. One screen.', href: 'https://ertori.com/', external: true, cta: IC.web + 'Visit website ↗' },
     // filmW: the cuts' widths, smallest first; the plane gets the first one as wide as it is seen
     { img: 'assets/images/wobl/wobl-poster-keynote.jpg', film: ['assets/images/wobl/wobl-keynote-960.mp4', 'assets/images/wobl/wobl-keynote-1280.mp4', 'assets/images/wobl/wobl-keynote-1600.mp4'], filmW: [960, 1280, 1600], aspect: 16 / 10, badge: BADGE, name: 'Wobl: Party Games', short: 'Wobl', line: 'Fifteen party games for one phone.', href: 'https://apps.apple.com/app/id6792764513', external: true, cta: IC.apple + 'App Store ↗' }
   ];
