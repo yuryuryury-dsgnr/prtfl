@@ -74,11 +74,6 @@
     .cap-work .work-title { position: absolute; left: var(--pad); top: clamp(76px, 11vh, 104px); font-size: clamp(22px, 2.4vw, 32px); font-weight: 600; letter-spacing: -0.035em; }
     /* a later section's title over its first picture; the renderer moves it with the column */
     .cap-work .sec-title { position: absolute; left: 0; top: 0; font-size: clamp(22px, 2.4vw, 32px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.2; white-space: nowrap; }
-    /* a line lying on a picture's top right corner; the renderer keeps it there (shown unless it says hidden) */
-    .cap-work .badge { position: absolute; left: 0; top: 0; padding: 7px 11px; border-radius: 999px; background: rgba(6,7,10,.78); color: var(--fg);
-      font-size: 12px; font-weight: 500; line-height: 1; white-space: nowrap; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: 0; }
-    @media (max-width: 760px) { .cap-work .badge { padding: 6px 9px; font-size: 10.5px; } }
-    @media (max-width: 350px) { .cap-work .badge { padding: 5px 8px; font-size: 10px; } }
     .tag { position: absolute; left: 0; top: 0; pointer-events: auto; padding: 10px 0 0; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
     .tag b { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; display: block; }
     .tag b i { font: normal 500 11px/1 var(--mono); color: var(--muted); margin-right: 8px; }
@@ -202,7 +197,7 @@
   <script src="assets/js/perf.js?v=14"></script>
   <script src="assets/js/hint.js?v=7"></script>
   <script src="assets/js/handoff.js?v=7"></script>
-  <script src="assets/js/bkit.js?v=28"></script>
-  <script src="assets/js/dive.js?v=68"></script>
+  <script src="assets/js/bkit.js?v=29"></script>
+  <script src="assets/js/dive.js?v=69"></script>
 </body>
 </html>

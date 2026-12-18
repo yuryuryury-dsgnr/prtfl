@@ -39,7 +39,7 @@
     function out(c) { return c.external ? ' target="_blank" rel="noopener"' : ''; }
     if (list) list.innerHTML = CASES.map(function (c) {
       return (c.section ? '<li><h3>' + c.section + '</h3></li>' : '') +
-        '<li><a href="' + c.href + '"' + out(c) + '><b>' + c.name + '</b><span>' + c.line + (c.badge ? ' ' + c.badge + '.' : '') + '</span></a>' +
+        '<li><a href="' + c.href + '"' + out(c) + '><b>' + c.name + '</b><span>' + c.line + '</span></a>' +
         (c.links || []).map(function (l) { return ' <a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + ' ↗</a>'; }).join('') + '</li>';
     }).join('');
 
