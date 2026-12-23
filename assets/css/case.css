@@ -167,12 +167,6 @@ ul.plain li:first-child { border-top: 0; }
 .goals { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .goals b { display: block; margin-top: 10px; font-size: clamp(22px, 2vw, 28px); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; white-space: nowrap; }
 .goals s { text-decoration: none; color: var(--muted); }
-.goals em { display: inline-block; margin-top: 12px; font: 500 11px/1 var(--mono); color: var(--muted); }
-.goals em::before { content: '○'; margin-right: 6px; }
-.goals .ok em { color: #8FE3AE; }
-.goals .ok em::before { content: '●'; }
-.up { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: rgba(233,236,242,.8); }
-.up span::before { content: '↑'; margin-right: 6px; color: var(--muted); }
 .phases { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .strat .also { margin-top: 10px; }
 .strat .tags .nd { color: var(--muted); border-style: dashed; background: var(--bg); }
