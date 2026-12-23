@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="../../assets/images/halliburton/halliburton-hero.webp">
-  <link rel="stylesheet" href="../../assets/css/case.css?v=19">
+  <link rel="stylesheet" href="../../assets/css/case.css?v=20">
   <script src="../../assets/js/handoff.js?v=7"></script>
   <script>document.documentElement.classList.add('js'); Handoff.expect();</script>
 </head>
@@ -92,62 +92,21 @@
       <div class="col">
         <span class="num rv">03</span>
         <h2 class="rv">UX Strategy</h2>
-        <div class="tabs rv" role="tablist" aria-label="Phase">
-          <button role="tab" aria-selected="true" aria-controls="ph1" id="t-ph1">Phase 1 — MVP</button>
-          <button role="tab" aria-selected="false" aria-controls="ph2" id="t-ph2">Phase 2 — Trust, Social &amp; AI</button>
-        </div>
-        <div role="tabpanel" id="ph1" aria-labelledby="t-ph1">
-          <div class="stack hx">
-            <dl class="card vps rv">
-              <div><dt>Vision</dt><dd>Provide a user-friendly means of accessing curated, trusted data, reports, models, and AI Agents that are a part of Halliburton's Data Ribbon.</dd></div>
-              <div><dt>Success looks like</dt><dd>Data engineers use the dashboard daily as the primary entry point to find, validate, request access, and consume data assets within minutes — not days or weeks.</dd></div>
-            </dl>
-            <div class="card rv"><span class="eyebrow">Persona groups</span>
-              <dl class="vps groups">
-                <div><dt><i style="background:#8FD3FF">G1</i>Data Scientist / Engineer</dt><dd>Browse data products, fast and relevant search, preview data, request &amp; obtain access quickly.</dd></div>
-                <div><dt><i style="background:#FFD08A">G2</i>Business User</dt><dd>Find existing reports across BI tools that answer questions from trusted data.</dd></div>
-                <div><dt><i style="background:#B8F0C9">G3</i>Data Product Owner</dt><dd>Manage data product info, approve/reject accesses, define level of access.</dd></div>
-                <div><dt><i style="background:#FF9FB0">G4</i>Data POD Lead</dt><dd>Oversee data products across teams, monitor quality and access patterns.</dd></div>
-              </dl>
+        <div class="strat">
+          <div class="card rv"><span class="eyebrow">Vision</span><h3>One front door to data products, ML models and BI dashboards.</h3></div>
+          <div class="card rv">
+            <div class="goals">
+              <div class="ok"><span class="eyebrow">Time to find data</span><b><s>Weeks</s> → under 5 min</b><em>Reached</em></div>
+              <div><span class="eyebrow">Time to get access</span><b><s>Months</s> → days</b><em>Target</em></div>
             </div>
-            <div class="card rv"><span class="eyebrow">UX KPI</span>
-              <h3 class="kh">Efficiency — reduce</h3>
-              <div class="kpi">
-                <div><span class="eyebrow">Search time</span><b><s>weeks</s> → under 5 minutes</b></div>
-                <div><span class="eyebrow">Access request time</span><b><s>months</s> → days</b></div>
-              </div>
-              <div class="kpi2">
-                <div><h3 class="kh">Adoption — increase</h3><ul class="plain"><li>Engineers actively using the marketplace</li><li>Data products onboarded</li><li>Repeat usage rate</li></ul></div>
-                <div><h3 class="kh">Quality &amp; satisfaction — increase</h3><ul class="plain"><li>User satisfaction score (CSAT)</li><li>Users who find the right product on first search</li></ul></div>
-              </div>
-            </div>
-            <div class="card rv"><span class="eyebrow">UX Goals</span>
-              <ul class="plain"><li>Help users find the right data product quickly</li><li>Make data product cards and details easy to understand</li><li>Simplify the access request flow</li><li>Make access statuses and permissions clear</li><li>Differentiate View and Edit access levels clearly</li><li>Enable product owners to add and manage products with minimal friction</li></ul>
-            </div>
-            <div class="card rv"><span class="eyebrow">UX Principles</span>
-              <ol class="principles"><li><b>Reduce cognitive load</b> — engineers already drown in data; the UI shouldn't add noise.</li><li><b>Trust over decoration</b> — every element earns its place; metadata, status, and lineage come first.</li><li><b>Speed as a feature</b> — every flow optimized for “minutes, not weeks.”</li><li><b>Desktop-first</b> — users live in multi-window data environments.</li></ol>
-            </div>
-            <div class="card rv"><span class="eyebrow">Core user scenarios</span>
-              <div class="chips"><span>Search and discover relevant data products</span><span>Filter and narrow down data products</span><span>Open dataset detail page and understand if it's usable</span><span>Request and get 1-click access directly from dataset page</span><span>Track access request status</span><span>Compare data sets</span><span>Add and manage data products</span><span>Manage access levels</span></div>
-            </div>
-            <div class="card rv"><span class="eyebrow">Key deliverables</span>
-              <div class="chips"><span>UX strategy for 2 product phases</span><span>Personas (4 groups)</span><span>User journey maps</span><span>Jobs-to-be-done</span><span>User flows (5 flows)</span><span>Wireframes and mockups</span><span>Interactive prototype</span><span>Scalable design system</span><span>2 rounds of usability testing reports</span><span>Post-launch research report</span></div>
-            </div>
-            <p class="nda"><i>NDA</i>Business goals and key features stay under NDA.</p>
+            <p class="up"><span>Active users</span><span>Repeat use</span><span>CSAT</span><span>Found on first search</span></p>
           </div>
-        </div>
-        <div role="tabpanel" id="ph2" aria-labelledby="t-ph2" hidden>
-          <div class="stack hx">
-            <dl class="card vps">
-              <div><dt>Vision</dt><dd>Transform the Data Marketplace from a browsing tool into an intelligent, trust-driven data discovery platform powered by AI.</dd></div>
-              <div><dt>Problem</dt><dd>Users can find data but cannot judge if it's reliable, relevant, or safe to use. Discovery is manual, trust signals are absent, and social knowledge is invisible.</dd></div>
-              <div><dt>Success looks like</dt><dd>Engineers and business users describe what they need in plain language, receive ranked trusted results in seconds, and make access decisions confidently.</dd></div>
-            </dl>
-            <div class="card"><span class="eyebrow">Structural changes · Phase 1 → 2</span><p style="margin-top:8px">The existing browse experience moves to a secondary role. A new AI-powered entry point takes its place — built around intent rather than navigation.</p></div>
-            <div class="card"><span class="eyebrow">UX goals</span>
-              <ul class="plain"><li>Reduce time to find the right data product from weeks to minutes</li><li>Give users confidence to trust data before requesting access</li><li>Make approval decisions faster for owners</li><li>Surface peer knowledge that currently lives only in people's heads</li><li>Support both technical and business user journeys</li></ul>
-            </div>
-            <p class="nda"><i>NDA</i>AI capabilities, feature clusters and Phase 2 KPIs stay under NDA.</p>
+          <div class="phases">
+            <div class="card rv"><span class="eyebrow">Phase 1</span><h3>MVP</h3></div>
+            <div class="card rv"><span class="eyebrow">Phase 2</span><h3>Trust, Social &amp;&nbsp;AI</h3></div>
+          </div>
+          <div class="also rv"><span class="eyebrow">Also in the strategy</span>
+            <div class="tags"><span class="tag">Persona groups</span><span class="tag">Jobs-to-be-done</span><span class="tag">UX goals</span><span class="tag">UX principles</span><span class="tag">Core scenarios</span><span class="tag">Success criteria</span><span class="tag nd">Details under NDA</span></div>
           </div>
         </div>
       </div>
