@@ -137,6 +137,25 @@ ul.plain li:first-child { border-top: 0; }
 .steps li.on::before { background: var(--fg); border-color: var(--fg); box-shadow: 0 0 0 6px rgba(233,236,242,.1); }
 .steps b { font: 500 12px/1 var(--mono); color: var(--muted); display: block; margin-bottom: 8px; }
 .steps p { color: rgba(233,236,242,.78); margin-top: 8px; font-size: 15.5px; }
+/* a roadmap told in tags: no words under a step, so every step is on screen at once and none is dimmed */
+.steps.short { margin-top: 34px; }
+.steps.short li { padding-bottom: 24px; }
+.steps.short li:last-child { padding-bottom: 0; }
+.js .steps.short li.rv.in { opacity: 1; }
+.steps.short li::before { background: var(--fg); border-color: var(--fg); }
+.steps .tags { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; margin-top: 11px; }
+/* (on a ground of their own, so the scene passes behind them) */
+.steps .tags .tag { margin: 0; padding: 7px 9px; font-size: 12px; white-space: nowrap; color: rgba(233,236,242,.85); background: #0E1015; }
+.steps .tags .tiers { color: var(--muted); }
+.steps .tiers em { font-style: normal; color: rgba(233,236,242,.85); margin-right: 9px; }
+@media (max-width: 860px) {
+  .steps.short { margin-top: 30px; }
+  .steps.short li { padding-left: 26px; }
+}
+@media (max-width: 640px) {
+  .steps .tags .tiers { padding: 8px 9px; font-size: 10.5px; }
+  .steps .tiers em { display: block; margin: 0 0 7px; font-size: 12px; }
+}
 
 /* strategy */
 /* (top-aligned: a card stretched to its tallest neighbour in a row keeps the extra room under its lines, not between them) */
