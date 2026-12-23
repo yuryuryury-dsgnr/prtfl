@@ -120,7 +120,8 @@
           put(cx + r0 * Math.sin(ph) * Math.cos(th), cy + r0 * Math.cos(ph), cz + r0 * Math.sin(ph) * Math.sin(th), PAL[4], 0.18 + R() * 0.12, 2, k);
         }
       }
-      return { e: [-260, 320, z + 1050], t: [0, 0, z] };
+      // (page.lift: a roadmap laid in one row has the road under it, not through its words)
+      return { e: [-260, 320 + page.lift, z + 1050], t: [0, page.lift, z] };
     },
     // streams, travelling one way
     streams: function (z, m) {
@@ -275,8 +276,16 @@
         steps: document.querySelectorAll('#steps li').length || 6,
         groups: document.querySelectorAll('[data-g]').length || 4,
         screens: document.querySelectorAll('.gal:not(.one) .shot').length || 4,
-        wide: !shot || +shot.getAttribute('width') > +shot.getAttribute('height')
+        wide: !shot || +shot.getAttribute('width') > +shot.getAttribute('height'),
+        lift: 0
       };
+      // the road's crest stands at 0.29 of the screen: how far down it has to go to clear the row, in the world's units
+      var row = document.querySelector('#steps.across');
+      if (row) {
+        var top = row.closest('.sec').getBoundingClientRect().top, bar = row.nextElementSibling, foot = Math.max(row.getBoundingClientRect().bottom, bar ? bar.getBoundingClientRect().bottom : -1e4) - top;
+        // (on a phone a little lower still: there the page may start under the status bar)
+        page.lift = Math.min((env.mobile ? 0.42 : 0.36) * H, Math.max(0, foot - 0.29 * H + (env.mobile ? 60 : -20))) * Math.hypot(260, 320, 1050) / F;
+      }
       gl.useProgram(prog);
       // stars, the length of the flight
       var far = Z[Z.length - 1] - 2000, star = [0.8, 0.88, 1];

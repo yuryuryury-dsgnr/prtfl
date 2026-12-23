@@ -645,6 +645,34 @@ blockquote + blockquote { margin-top: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { .hx-bar .hx-go::after { animation: none; } }
 
+/* A roadmap in one row: the axis runs across the page with a dot per step, the number above it and the words
+   below; it fills as the row comes up the screen. On a phone it is the sideways rail above, with narrower steps. */
+@media (min-width: 861px) {
+  .steps.across { position: relative; display: grid; grid-template-columns: 1fr 1.45fr 1fr 1fr 1fr; gap: 0 24px; width: calc(100vw - 2 * var(--left)); margin-top: 48px; padding-top: 56px; border-left: 0;
+    background: linear-gradient(rgba(233,236,242,.6), rgba(233,236,242,.6)) no-repeat, linear-gradient(var(--line), var(--line)) no-repeat;
+    background-size: var(--tl, 0px) 1px, 100% 1px; background-position: 0 24px, 0 24px; transition: background-size .5s cubic-bezier(.2,.8,.2,1); }
+  /* (names in one line of the grid and tags in the next, so the tags start level whether a name takes one line or two) */
+  .steps.across li { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-items: start; min-width: 0; padding: 0; }
+  .steps.across li::before { left: 0; top: -36px; background: var(--bg); border-color: var(--muted); }
+  .steps.across li.past::before, .steps.across li.on::before { background: var(--fg); border-color: var(--fg); }
+  .steps.across li > b { position: absolute; left: 0; top: -62px; margin: 0; transition: color .4s; }
+  .steps.across li.past > b, .steps.across li.on > b { color: var(--fg); }
+  .steps.across .tags .tiers { padding: 8px 9px; font-size: 10.5px; line-height: 1.5; white-space: normal; }
+  .steps.across .tiers em { display: block; margin: 0 0 5px; font-size: 12px; line-height: 1; }
+}
+/* clear of the name of the section in the side rail */
+@media (min-width: 1001px) { .steps.across { width: min(1180px, calc(100vw - var(--left) - 200px)); } }
+@media (min-width: 861px) and (max-width: 1240px) {
+  .steps.across { column-gap: 12px; }
+  .steps.across h3 { font-size: 17px; }
+  .steps.across .tags .tag { padding: 6px 7px; font-size: 11px; } .steps.across .tags .tiers { font-size: 10px; } .steps.across .tiers em { font-size: 11px; }
+}
+@media (min-width: 861px) and (max-width: 940px) { .steps.across .tags .tag { padding: 6px; font-size: 10.5px; } }
+@media (max-width: 860px) {
+  .steps.across li, .js .steps.across li.rv.in { flex-basis: max(62%, 236px); }
+  .steps.across li:not(.on):not(.past)::before { background: var(--bg); border-color: var(--muted); }
+}
+
 /* Usability testing: one screen before and after the feedback under a line that moves by itself,
    with what people said and what was changed below it. */
 #testing .lead b { color: var(--fg); font-weight: 600; }

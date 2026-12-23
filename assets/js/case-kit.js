@@ -557,7 +557,9 @@
   var stepRail = railOf(document.getElementById('steps')), personaRail = railOf(document.getElementById('personas'));
   var stepOn = -1, stepX = [];
   // sideways, the axis fills up to the dot of the step in view
-  function fillTo(i) { if (stepRail && stepRail.on && i >= 0) stepRail.el.style.setProperty('--tl', (stepX[i] + 5) + 'px'); }
+  // (and on a computer, where the steps stand in one row)
+  function inRow() { return stepX.length > 1 && stepX[1] > stepX[0]; }
+  function fillTo(i) { if (stepRail && i >= 0 && (stepRail.on || inRow())) stepRail.el.style.setProperty('--tl', (stepX[i] + 5) + 'px'); }
   function centre(el, y) { var r = el.getBoundingClientRect(); return r.top + y + r.height / 2; }
   function measure() {
     var y = scrollY;
@@ -606,6 +608,8 @@
     for (i = 0; i < stepY.length; i++) { d = Math.abs(stepY[i] - mid); if (d < bd) { bd = d; best = i; } }
     // sideways, the card in view is the step
     if (stepRail && stepRail.on) best = stepRail.idx;
+    // in one row they are all at the same height: the row lights up step by step on its way from the foot of the screen to past its middle
+    else if (inRow()) best = Math.max(0, Math.min(stepY.length - 1, Math.floor((y + vh * 0.95 - stepY[0]) / (vh * 0.36) * stepY.length)));
     if (best !== stepOn) {
       stepEls.forEach(function (li, i) { li.classList.toggle('on', i === best); li.classList.toggle('past', i < best); });
       stepOn = best;
