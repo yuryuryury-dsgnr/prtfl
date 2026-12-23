@@ -452,14 +452,15 @@
   var stepY = [], personaY = [], heroAbs = { x: 0, y: 0, w: 1, h: 1 }, maxS = 1;
 
   // ——— on a phone the long lists run sideways (.hx): a counter, a track, and a nudge until first swiped ———
-  // A wide sheet that scrolls sideways ([data-hxs]) counts the parts its attribute names instead of its children.
+  // A wide sheet that scrolls sideways ([data-hxs]) counts the parts its attribute names instead of its children;
+  // a diagram on one line (.uf-x) counts screenfuls, on any width.
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function railItems(el) { return el.dataset.hxs ? el.querySelectorAll(el.dataset.hxs) : el.children; }
   // The sheet itself goes into a shade that darkens whichever edge still hides more of it (the left one starts
   // where its pinned column ends), so a table cut at the screen's edge reads as one to swipe.
-  var rails = [].slice.call(document.querySelectorAll('.hx, [data-hxs]')).map(function (el) {
-    var shade = null;
-    if (el.dataset.hxs) {
+  var rails = [].slice.call(document.querySelectorAll('.hx, [data-hxs], .uf-x')).map(function (el) {
+    var shade = null, pages = el.classList.contains('uf-x');
+    if (el.dataset.hxs || pages) {
       shade = document.createElement('div');
       shade.className = 'hx-shade' + (el.classList.contains('tg-wrap') ? ' bleed' : '');
       el.parentNode.insertBefore(shade, el);
@@ -467,18 +468,33 @@
       shade.insertAdjacentHTML('beforeend', '<i class="hx-sl"></i><i class="hx-sr"></i>');
     }
     var bar = document.createElement('div');
-    bar.className = 'hx-bar'; bar.setAttribute('aria-hidden', 'true');
-    bar.innerHTML = '<span class="hx-n"></span><i><b></b></i><span class="hx-go">swipe</span>';
+    bar.className = 'hx-bar' + (pages && !touch ? ' by' : ''); bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<span class="hx-n"></span><i><b></b></i><span class="hx-go">' + (pages && !touch ? 'next' : 'swipe') + '</span>';
     var box = shade || el;
     box.parentNode.insertBefore(bar, box.nextSibling);
-    var r = { el: el, bar: bar, n: railItems(el).length, idx: -1, on: false, step: 1, max: 1, num: bar.querySelector('.hx-n'), thumb: bar.querySelector('b'),
-      shade: shade, pin: el.querySelector('.who, .lane'), l: null, rt: null };
-    r.thumb.style.width = (100 / r.n) + '%';
+    var r = { el: el, bar: bar, n: railItems(el).length, idx: -1, on: false, step: 1, max: 1, num: bar.querySelector('.hx-n'), go: bar.querySelector('.hx-go'), thumb: bar.querySelector('b'),
+      shade: shade, pages: pages, pin: el.querySelector('.who, .lane'), l: null, rt: null };
+    put(r.thumb, 'width', (100 / r.n) + '%');
+    if (pages) drag(el);
     el.addEventListener('scroll', function () { railUpdate(r); if (r.el.scrollLeft > 8) bar.classList.add('used'); }, { passive: true });
     // the bar itself steps to the next card, and wraps to the first after the last
     bar.addEventListener('click', function () { el.scrollTo({ left: r.idx >= r.n - 1 ? 0 : (r.idx + 1) * r.step, behavior: reduce ? 'auto' : 'smooth' }); });
     return r;
   });
+  // a wide diagram on a computer: a sideways wheel is its own (the page's smoothing layer would hold it
+  // back), and a mouse with no such wheel can pull it
+  function drag(el) {
+    var x0 = null, s0 = 0, on = false;
+    el.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopPropagation(); }, { passive: true });
+    el.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && e.button === 0) { x0 = e.clientX; s0 = el.scrollLeft; } });
+    el.addEventListener('pointermove', function (e) {
+      if (x0 === null) return;
+      if (!on && Math.abs(e.clientX - x0) > 4) { on = true; el.classList.add('drag'); el.setPointerCapture(e.pointerId); }
+      if (on) el.scrollLeft = s0 - (e.clientX - x0);
+    });
+    function end() { x0 = null; if (on) { on = false; el.classList.remove('drag'); } }
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (k) { el.addEventListener(k, end); });
+  }
   function railMeasure() {
     rails.forEach(function (r) {
       var was = r.on;
@@ -489,15 +505,27 @@
       r.step = r.on && it[1] ? it[1].offsetLeft - it[0].offsetLeft : 1;
       r.max = Math.max(1, r.el.scrollWidth - r.el.clientWidth);
       r.x = r.el.scrollLeft;
+      if (r.pages) {
+        // each screenful keeps a little of the one before; the last ends where the line does
+        var w = r.el.clientWidth, n = r.on ? Math.ceil(r.max / (w - Math.min(80, w * 0.12))) + 1 : 1;
+        if (n !== r.n) { r.n = n; r.idx = -1; }
+        r.step = r.max / Math.max(1, n - 1);
+      }
       if (r.shade) r.shade.style.setProperty('--hx-l', (r.pin ? r.pin.offsetWidth : 0) + 'px');
     });
-    rails.forEach(function (r) { railShow(r, r.x); });
+    rails.forEach(function (r) {
+      if (r.pages) { put(r.thumb, 'width', (100 / r.n) + '%'); r.bar.classList.toggle('off', !r.on); r.el.classList.toggle('can', r.on); }
+      railShow(r, r.x);
+    });
   }
   function railUpdate(r) { railShow(r, r.el.scrollLeft); }
   function railShow(r, x) {
     var i = !r.on ? 0 : x >= r.max - 2 ? r.n - 1 : Math.min(r.n - 1, Math.round(x / r.step));
     put(r.thumb, 'transform', 'translateX(' + (Math.min(1, x / r.max) * (r.n - 1) * 100).toFixed(1) + '%)');
-    if (i !== r.idx) { r.idx = i; r.num.textContent = pad(i + 1) + ' / ' + pad(r.n); if (r.onIdx) r.onIdx(i); }
+    if (i !== r.idx) { r.idx = i; r.num.textContent = pad(i + 1) + ' / ' + pad(r.n); if (r.onIdx) r.onIdx(i);
+      // on a computer the bar's word is a button: on to the next screenful, and from the last back to the start
+      if (r.pages && !touch) { var end = r.on && i === r.n - 1; r.go.textContent = end ? 'start' : 'next'; r.bar.classList.toggle('end', end); }
+    }
     if (r.shade) {
       var l = r.on && x > 2, rt = r.on && x < r.max - 2;
       if (l !== r.l) { r.l = l; r.shade.classList.toggle('more-l', l); }

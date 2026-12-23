@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="../../assets/images/halliburton/halliburton-hero-v3.webp">
-  <link rel="stylesheet" href="../../assets/css/case.css?v=23">
+  <link rel="stylesheet" href="../../assets/css/case.css?v=24">
   <script src="../../assets/js/handoff.js?v=7"></script>
   <script>document.documentElement.classList.add('js'); Handoff.expect();</script>
 </head>
@@ -130,39 +130,46 @@
           <button role="tab" aria-selected="false" aria-controls="f2" id="t-f2">Publish a product</button>
           <button role="tab" aria-selected="false" aria-controls="f3" id="t-f3">Decide on a request</button>
         </div>
-        <div class="card uf" role="tabpanel" id="f1" aria-labelledby="t-f1">
+        <div class="card uf uf-h" role="tabpanel" id="f1" aria-labelledby="t-f1">
           <span class="eyebrow">Group 1 · Data scientist / engineer</span>
+          <div class="uf-x" tabindex="0" role="group" aria-label="Find and get access, step by step — scrollable">
           <ol class="fl">
-            <li><div class="fn" data-k="end"><i>Start</i>Opens the web app</div></li>
-            <li class="fs"><span>Step 1 · Sign in</span></li>
-            <li><div class="fn" data-k="screen"><i>Screen</i>Login page</div></li>
-            <li><div class="fn" data-k="action"><i>Action</i>Enter credentials, pick a role<small>the role is asked once, on first sign-in</small></div></li>
-            <li><div class="fn" data-k="system"><i>System</i>Validate and sign in</div></li>
-            <li class="fs"><span>Step 2 · Find the data</span></li>
-            <li><div class="fn" data-k="screen"><i>Screen</i>All data products<small>the whole catalogue, unfiltered</small></div></li>
-            <li><div class="fn" data-k="decision"><i>Decision</i>Three ways in</div></li>
-            <li class="fbr" style="--b:3">
-              <div class="fb"><span class="fb-l">Search</span><ol class="fl"><li><div class="fn" data-k="action"><i>Action</i>Search by name or question</div></li></ol></div>
-              <div class="fb"><span class="fb-l">Filter</span><ol class="fl"><li><div class="fn" data-k="action"><i>Action</i>Filter down<small>domain, owner, certification</small></div></li></ol></div>
-              <div class="fb"><span class="fb-l">Browse</span><ol class="fl"><li><div class="fn" data-k="action"><i>Action</i>Drill into the catalogue</div></li></ol></div>
-            </li>
-            <li><div class="fn" data-k="decision"><i>Decision</i>Anything that fits?</div></li>
-            <li class="fs"><span>Step 3 · Judge and request</span></li>
-            <li><div class="fn" data-k="screen"><i>Screen</i>Data product page<small>schema, lineage, quality, owner</small></div></li>
-            <li><div class="fn" data-k="decision"><i>Decision</i>Certified and trusted?<small>the question the whole page has to answer</small></div></li>
-            <li><div class="fn" data-k="action"><i>Action</i>Request access</div></li>
-            <li><div class="fn" data-k="system"><i>System</i>Check sensitivity and permissions</div></li>
-            <li class="fs"><span>Step 4 · Track the request</span></li>
-            <li><div class="fn" data-k="screen"><i>Screen</i>Track access requests<small>every request and where it stands</small></div></li>
-            <li><div class="fn" data-k="system"><i>System</i>Email on the owner’s decision</div></li>
-            <li class="fbr end" style="--b:2">
-              <div class="fb"><span class="fb-l">Approved</span><ol class="fl"><li><div class="fn" data-k="end"><i>End</i>Access granted</div></li></ol></div>
-              <div class="fb"><span class="fb-l">Rejected</span><ol class="fl"><li><div class="fn" data-k="off"><i>Off-flow</i>Reason shown, back to the catalogue</div></li></ol></div>
-            </li>
+            <li class="ln"><span class="ln-h"><i>Step 1</i>Sign in</span><ol class="fl">
+              <li><div class="fn" data-k="end"><i>Start</i>Opens the web app</div></li>
+              <li><div class="fn" data-k="screen"><i>Screen</i>Login page</div></li>
+              <li><div class="fn" data-k="action"><i>Action</i>Enter credentials, pick a role<small>the role is asked once, on first sign-in</small></div></li>
+              <li><div class="fn" data-k="system"><i>System</i>Validate and sign in</div></li>
+            </ol></li>
+            <li class="ln"><span class="ln-h"><i>Step 2</i>Find the data</span><ol class="fl">
+              <li><div class="fn" data-k="screen"><i>Screen</i>All data products<small>the whole catalogue, unfiltered</small></div></li>
+              <li><div class="fn" data-k="decision"><i>Decision</i>Three ways in</div></li>
+              <li class="fbr" style="--b:3">
+                <div class="fb"><span class="fb-l">Search</span><ol class="fl"><li><div class="fn" data-k="action"><i>Action</i>Search by name or question</div></li></ol></div>
+                <div class="fb"><span class="fb-l">Filter</span><ol class="fl"><li><div class="fn" data-k="action"><i>Action</i>Filter down<small>domain, owner, certification</small></div></li></ol></div>
+                <div class="fb"><span class="fb-l">Browse</span><ol class="fl"><li><div class="fn" data-k="action"><i>Action</i>Drill into the catalogue</div></li></ol></div>
+              </li>
+              <li><div class="fn" data-k="decision"><i>Decision</i>Anything that fits?</div></li>
+            </ol></li>
+            <li class="ln"><span class="ln-h"><i>Step 3</i>Judge and request</span><ol class="fl">
+              <li><div class="fn" data-k="screen"><i>Screen</i>Data product page<small>schema, lineage, quality, owner</small></div></li>
+              <li><div class="fn" data-k="decision"><i>Decision</i>Certified and trusted?<small>the question the whole page has to answer</small></div></li>
+              <li><div class="fn" data-k="action"><i>Action</i>Request access</div></li>
+              <li><div class="fn" data-k="system"><i>System</i>Check sensitivity and permissions</div></li>
+            </ol></li>
+            <li class="ln"><span class="ln-h"><i>Step 4</i>Track the request</span><ol class="fl">
+              <li><div class="fn" data-k="screen"><i>Screen</i>Track access requests<small>every request and where it stands</small></div></li>
+              <li><div class="fn" data-k="system"><i>System</i>Email on the owner’s decision</div></li>
+              <li class="fbr end" style="--b:2">
+                <div class="fb"><span class="fb-l">Approved</span><ol class="fl"><li><div class="fn" data-k="end"><i>End</i>Access granted</div></li></ol></div>
+                <div class="fb"><span class="fb-l">Rejected</span><ol class="fl"><li><div class="fn" data-k="off"><i>Off-flow</i>Reason shown, back to the catalogue</div></li></ol></div>
+              </li>
+            </ol></li>
           </ol>
+          </div>
         </div>
-        <div class="card uf" role="tabpanel" id="f2" aria-labelledby="t-f2" hidden>
+        <div class="card uf uf-h" role="tabpanel" id="f2" aria-labelledby="t-f2" hidden>
           <span class="eyebrow">Group 3 · Data product owner</span>
+          <div class="uf-x" tabindex="0" role="group" aria-label="Publish a product, step by step — scrollable">
           <ol class="fl">
             <li><div class="fn" data-k="end"><i>Start</i>Clicks “Add data product”</div></li>
             <li><div class="fn" data-k="screen"><i>Screen</i>Add data product</div></li>
@@ -176,9 +183,11 @@
             <li><div class="fn" data-k="action"><i>Action</i>Publish to the marketplace</div></li>
             <li><div class="fn" data-k="system"><i>System</i>Live on the catalogue</div></li>
           </ol>
+          </div>
         </div>
-        <div class="card uf" role="tabpanel" id="f3" aria-labelledby="t-f3" hidden>
+        <div class="card uf uf-h" role="tabpanel" id="f3" aria-labelledby="t-f3" hidden>
           <span class="eyebrow">Group 3 · Data product owner, answering Group 1</span>
+          <div class="uf-x" tabindex="0" role="group" aria-label="Decide on a request, step by step — scrollable">
           <ol class="fl">
             <li><div class="fn" data-k="end"><i>Start</i>Engineer requests access</div></li>
             <li><div class="fn" data-k="system"><i>System</i>Is the product sensitive?<small>the fork the whole flow turns on</small></div></li>
@@ -204,6 +213,7 @@
             </li>
             <li><div class="fn" data-k="system"><i>System</i>Requester told the outcome</div></li>
           </ol>
+          </div>
         </div>
         <div class="fkey" aria-hidden="true"><span data-k="screen">Screen</span><span data-k="action">Action</span><span data-k="system">System</span><span data-k="decision">Decision</span><span data-k="end">Start / End</span><span data-k="off">Off-flow</span></div>
 
@@ -355,6 +365,6 @@
       }
     };
   </script>
-  <script src="../../assets/js/case-kit.js?v=28"></script>
+  <script src="../../assets/js/case-kit.js?v=29"></script>
 </body>
 </html>
