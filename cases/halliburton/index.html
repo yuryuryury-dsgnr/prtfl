@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="../../assets/images/halliburton/halliburton-hero-v3.webp">
-  <link rel="stylesheet" href="../../assets/css/case.css?v=24">
+  <link rel="stylesheet" href="../../assets/css/case.css?v=25">
   <script src="../../assets/js/handoff.js?v=7"></script>
   <script>document.documentElement.classList.add('js'); Handoff.expect();</script>
 </head>
@@ -266,13 +266,45 @@
       <div class="col">
         <span class="num rv">06</span>
         <h2 class="rv">Usability testing</h2>
-        <p class="lead rv">Before moving to development, I ran two structured feedback sessions with the primary user groups — validating designs, aligning on roles and workflows, and catching blind spots early.</p>
-        <div class="stack hx">
-          <div class="card rv"><span class="eyebrow">Session 1</span><h3 style="margin-top:8px">Data POD Leads</h3><p class="muted" style="margin-top:6px">Design review with Data POD Leads — the technical owners who create and maintain data products. Validated roles, publishing workflows, and access management.</p>
-            <span class="eyebrow kt">Key takeaways</span><ul class="plain"><li>Overall Marketplace concept is supported</li><li>Clear separation between POD Lead and Data Product Owner responsibilities</li><li>Automation-first approach validated</li><li>Access management should be user-centric</li><li>Sensitivity column removed from UI</li><li>Dev access management remains an open exploration topic</li></ul></div>
-          <div class="card rv"><span class="eyebrow">Session 2</span><h3 style="margin-top:8px">Data Product Owners</h3><p class="muted" style="margin-top:6px">Design review with Data Product Owners — the business owners responsible for final approval and publication. Validated publication flow, access governance, and role alignment.</p>
-            <span class="eyebrow kt">Key takeaways</span><ul class="plain"><li>Overall Marketplace concept is supported</li><li>Clear separation between technical and business ownership</li><li>Access management should be user-centric with clear access reasons</li><li>Publication and access decisions should stay lightweight</li><li>Marketplace enables confident decisions without exposing technical complexity</li></ul></div>
+        <p class="lead rv"><b>Goal:</b> check the designs with Data POD Leads and Data Product Owners before development.</p>
+        <div class="tabs rv" role="tablist" aria-label="Screen"><button role="tab" aria-selected="true" aria-controls="ut1" id="t-ut1">Catalog</button><button role="tab" aria-selected="false" aria-controls="ut2" id="t-ut2">Access request</button><button role="tab" aria-selected="false" aria-controls="ut3" id="t-ut3">Metadata</button></div>
+      </div>
+      <div class="ut" role="tabpanel" id="ut1" aria-labelledby="t-ut1">
+        <div class="ba ut-ba" data-ba data-sway="18,97">
+          <img class="ba-a" src="images/testing/cat-after-1440.webp" srcset="images/testing/cat-after-1440.webp 1440w, images/testing/cat-after.webp 2160w" sizes="(max-width: 860px) 100vw, 1180px" alt="Catalog, after the feedback" width="1440" height="900" loading="lazy" decoding="async">
+          <img class="ba-b" src="images/testing/cat-before-1440.webp" srcset="images/testing/cat-before-1440.webp 1440w, images/testing/cat-before.webp 2160w" sizes="(max-width: 860px) 100vw, 1180px" alt="Catalog, before the feedback" width="1440" height="900" loading="lazy" decoding="async">
+          <span class="ba-line" aria-hidden="true"></span><span class="ba-grip" aria-hidden="true">↔</span><span class="ba-tag l" aria-hidden="true">Before</span><span class="ba-tag r" aria-hidden="true">After</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
         </div>
+        <ul class="ut-in">
+          <li><p class="ut-f"><span>Feedback</span>AI images were not supported</p><p class="ut-c"><span>Change</span>Icons, approved by users</p></li>
+          <li><p class="ut-f"><span>Feedback</span>Coloured badges were confusing</p><p class="ut-c"><span>Change</span>Plain badges, no colour coding</p></li>
+          <li><p class="ut-f"><span>Feedback</span>Not every detail helped the search</p><p class="ut-c"><span>Change</span>Only what helps find the right data fast</p></li>
+        </ul>
+      </div>
+      <div class="ut" role="tabpanel" id="ut2" aria-labelledby="t-ut2" hidden>
+        <div class="ba ut-ba" data-ba data-sway="62,99">
+          <img class="ba-a" src="images/testing/form-after-1440.webp" srcset="images/testing/form-after-1440.webp 1440w, images/testing/form-after.webp 2160w" sizes="(max-width: 860px) 100vw, 1180px" alt="Access request, after the feedback" width="1440" height="900" loading="lazy" decoding="async">
+          <img class="ba-b" src="images/testing/form-before-1440.webp" srcset="images/testing/form-before-1440.webp 1440w, images/testing/form-before.webp 2160w" sizes="(max-width: 860px) 100vw, 1180px" alt="Access request, before the feedback" width="1440" height="900" loading="lazy" decoding="async">
+          <span class="ba-line" aria-hidden="true"></span><span class="ba-grip" aria-hidden="true">↔</span><span class="ba-tag l" aria-hidden="true">Before</span><span class="ba-tag r" aria-hidden="true">After</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+        </div>
+        <ul class="ut-in">
+          <li><p class="ut-f"><span>Feedback</span>Hard to tell who is who</p><p class="ut-c"><span>Change</span>Teams profile, one click away</p></li>
+          <li><p class="ut-f"><span>Feedback</span>Reasons for access were too vague</p><p class="ut-c"><span>Change</span>Purpose, usage and duration, with an example</p></li>
+        </ul>
+      </div>
+      <div class="ut" role="tabpanel" id="ut3" aria-labelledby="t-ut3" hidden>
+        <div class="ba ut-ba" data-ba data-sway="3,96">
+          <img class="ba-a" src="images/testing/meta-after-1440.webp" srcset="images/testing/meta-after-1440.webp 1440w, images/testing/meta-after.webp 2160w" sizes="(max-width: 860px) 100vw, 1180px" alt="Technical metadata, after the feedback" width="1440" height="900" loading="lazy" decoding="async">
+          <img class="ba-b" src="images/testing/meta-before-1440.webp" srcset="images/testing/meta-before-1440.webp 1440w, images/testing/meta-before.webp 2160w" sizes="(max-width: 860px) 100vw, 1180px" alt="Technical metadata, before the feedback" width="1440" height="900" loading="lazy" decoding="async">
+          <span class="ba-line" aria-hidden="true"></span><span class="ba-grip" aria-hidden="true">↔</span><span class="ba-tag l" aria-hidden="true">Before</span><span class="ba-tag r" aria-hidden="true">After</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+        </div>
+        <ul class="ut-in">
+          <li><p class="ut-f"><span>Feedback</span>Tab names read like code</p><p class="ut-c"><span>Change</span>Schema, Lineage, Sample data, Details</p></li>
+          <li><p class="ut-f"><span>Feedback</span>So did the column titles</p><p class="ut-c"><span>Change</span>Column, Type, Description, Tags</p></li>
+        </ul>
       </div>
     </section>
 
@@ -365,6 +397,6 @@
       }
     };
   </script>
-  <script src="../../assets/js/case-kit.js?v=29"></script>
+  <script src="../../assets/js/case-kit.js?v=30"></script>
 </body>
 </html>

@@ -320,6 +320,22 @@
       before.src = b.dataset.b; after.src = b.dataset.a;
       before.alt = b.textContent + ', first pass'; after.alt = b.textContent + ', as shipped';
     });
+    // data-sway="from,to": the line goes on its own from one side of what changed
+    // to the other while it is on the screen, and stands still for good once a person has taken it
+    if (box.dataset.sway) {
+      var r = box.dataset.sway.split(',').map(Number), tm = 0.9, last = 0, seen = false;
+      var sway = function () { var s = reduce ? 0 : Math.cos(tm / 9 * Math.PI * 2); set(r[0] + (r[1] - r[0]) * (0.5 + 0.5 * s * (1.5 - 0.5 * s * s))); };
+      var step = function (now) { if (!seen || moved) return; if (last) tm += Math.min(50, now - last) / 1000; last = now; sway(); requestAnimationFrame(step); };
+      sway();
+      new IntersectionObserver(function (es) {
+        var was = seen; seen = es[es.length - 1].isIntersecting;
+        if (!seen || was) return;
+        // the other screens load now, so a tab opens on a picture and not on an empty frame
+        [].forEach.call(box.closest('section').querySelectorAll('.ba img'), function (i) { i.loading = 'eager'; });
+        if (!reduce && !moved) { last = 0; requestAnimationFrame(step); }
+      }, { threshold: 0.3 }).observe(box);
+      return;
+    }
     // the first time it is seen, the handle shows what it does: across, back, and home to the middle
     if (!reduce) new IntersectionObserver(function (es, o) {
       if (!es[0].isIntersecting) return; o.disconnect();
