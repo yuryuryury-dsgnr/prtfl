@@ -296,7 +296,7 @@ ul.plain li:first-child { border-top: 0; }
 /* each comes up out of the page as it is reached */
 .js .shot.rv { transform: perspective(1600px) rotateX(16deg) translateY(70px) scale(.96); transform-origin: 50% 100%; transition-duration: 1.2s; }
 .js .shot.rv.in { transform: none; }
-.shot:nth-child(3).rv, .shot:nth-child(5).rv { transition-delay: .12s; }
+.shot:nth-child(3).rv, .shot:nth-child(5).rv, .shot:nth-child(7).rv { transition-delay: .12s; }
 .theme { display: flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line); background: rgba(7,8,11,.5); }
 .theme button { padding: 6px 12px; border-radius: 999px; font-size: 12.5px; color: var(--muted); }
 .theme button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
