@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="../../assets/images/halliburton/halliburton-hero-v3.webp">
-  <link rel="stylesheet" href="../../assets/css/case.css?v=27">
+  <link rel="stylesheet" href="../../assets/css/case.css?v=28">
   <script src="../../assets/js/handoff.js?v=7"></script>
   <script>document.documentElement.classList.add('js'); Handoff.expect();</script>
 </head>
@@ -124,7 +124,8 @@
         </div>
 
         <h3 class="rv" style="margin-top:56px">User flows — 5 flows</h3>
-        <div class="tabs rv" role="tablist" aria-label="Flow">
+        <div class="tb tb-f">
+        <div class="tabs" role="tablist" aria-label="Flow">
           <button role="tab" aria-selected="true" aria-controls="f1" id="t-f1">Find and get access</button>
           <button role="tab" aria-selected="false" aria-controls="f2" id="t-f2">Publish a product</button>
           <button role="tab" aria-selected="false" aria-controls="f3" id="t-f3">Decide on a request</button>
@@ -215,16 +216,19 @@
           </div>
         </div>
         <div class="fkey" aria-hidden="true"><span data-k="screen">Screen</span><span data-k="action">Action</span><span data-k="system">System</span><span data-k="decision">Decision</span><span data-k="end">Start / End</span><span data-k="off">Off-flow</span></div>
+        </div>
 
         <h3 class="rv" style="margin-top:56px">User journey maps — 4 groups</h3>
-        <div class="tabs rv" role="tablist" aria-label="Journey">
+      </div>
+      <div class="tb tb-f">
+        <div class="tabs" role="tablist" aria-label="Journey">
           <button role="tab" aria-selected="true" aria-controls="j1" id="t-j1">Data scientist</button>
           <button role="tab" aria-selected="false" aria-controls="j2" id="t-j2">Business user</button>
           <button role="tab" aria-selected="false" aria-controls="j3" id="t-j3">Product owner</button>
           <button role="tab" aria-selected="false" aria-controls="j4" id="t-j4">POD lead</button>
         </div>
+        <div id="journeys"></div>
       </div>
-      <div class="wide" id="journeys"></div>
     </section>
 
     <!-- 05 -->
@@ -266,8 +270,9 @@
         <span class="num rv">06</span>
         <h2 class="rv">Usability testing</h2>
         <p class="lead rv"><b>Goal:</b> check the designs with Data POD Leads and Data Product Owners before development.</p>
-        <div class="tabs rv" role="tablist" aria-label="Screen"><button role="tab" aria-selected="true" aria-controls="ut1" id="t-ut1">Catalog</button><button role="tab" aria-selected="false" aria-controls="ut2" id="t-ut2">Access request</button><button role="tab" aria-selected="false" aria-controls="ut3" id="t-ut3">Metadata</button></div>
       </div>
+      <div class="tb tb-u">
+        <div class="tabs" role="tablist" aria-label="Screen"><button role="tab" aria-selected="true" aria-controls="ut1" id="t-ut1">Catalog</button><button role="tab" aria-selected="false" aria-controls="ut2" id="t-ut2">Access request</button><button role="tab" aria-selected="false" aria-controls="ut3" id="t-ut3">Metadata</button></div>
       <div class="ut" role="tabpanel" id="ut1" aria-labelledby="t-ut1">
         <div class="ba ut-ba" data-ba data-sway="18,97">
           <img class="ba-a" src="images/testing/cat-after-1440.webp" srcset="images/testing/cat-after-1440.webp 1440w, images/testing/cat-after.webp 2160w" sizes="(max-width: 860px) 100vw, 1180px" alt="Catalog, after the feedback" width="1440" height="900" loading="lazy" decoding="async">
@@ -304,6 +309,7 @@
           <li><p class="ut-f"><span>Feedback</span>Tab names read like code</p><p class="ut-c"><span>Change</span>Schema, Lineage, Sample data, Details</p></li>
           <li><p class="ut-f"><span>Feedback</span>So did the column titles</p><p class="ut-c"><span>Change</span>Column, Type, Description, Tags</p></li>
         </ul>
+      </div>
       </div>
     </section>
 
@@ -396,6 +402,6 @@
       }
     };
   </script>
-  <script src="../../assets/js/case-kit.js?v=31"></script>
+  <script src="../../assets/js/case-kit.js?v=32"></script>
 </body>
 </html>

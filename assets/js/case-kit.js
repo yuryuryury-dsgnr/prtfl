@@ -81,7 +81,17 @@
   // ——— tabs ———
   // only the chosen tab is in the Tab order; the arrow keys move between them (Home and End to the ends)
   document.querySelectorAll('[role="tablist"]').forEach(function (list) {
-    var tabs = [].slice.call(list.querySelectorAll('[role="tab"]'));
+    var tabs = [].slice.call(list.querySelectorAll('[role="tab"]')), strip = list.parentNode.classList.contains('tb');
+    // along the edge of a block the names stay on one line: where they do not fit, the chosen one is brought
+    // to the middle and the edge that still hides some of them fades
+    function fade() {
+      var x = list.scrollLeft, m = list.scrollWidth - list.clientWidth;
+      list.classList.toggle('more-l', x > 2); list.classList.toggle('more-r', x < m - 2);
+    }
+    if (strip) {
+      list.addEventListener('scroll', fade, { passive: true }); addEventListener('resize', fade); fade();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fade);
+    }
     function choose(b) {
       tabs.forEach(function (t) {
         var on = t === b;
@@ -89,6 +99,7 @@
         var p = document.getElementById(t.getAttribute('aria-controls'));
         if (p) { p.hidden = !on; if (on) p.querySelectorAll('.rv').forEach(function (r) { r.classList.add('in'); }); }
       });
+      if (strip && list.scrollWidth > list.clientWidth) list.scrollTo({ left: b.offsetLeft - (list.clientWidth - b.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
       measure();
     }
     tabs.forEach(function (t) { t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1; });
