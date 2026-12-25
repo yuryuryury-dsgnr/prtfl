@@ -702,7 +702,7 @@ blockquote + blockquote { margin-top: 26px; }
 
 /* Usability testing: one screen before and after the feedback under a line that moves by itself,
    with what people said and what was changed below it. */
-#testing .lead b { color: var(--fg); font-weight: 600; }
+#testing .lead b, #postlaunch .lead b { color: var(--fg); font-weight: 600; }
 .tb-u { width: min(1180px, 100%); }
 @media (max-width: 860px) { .tb-u { width: calc(100% + 2 * var(--left) - 16px); margin-left: calc(-1 * var(--left) + 8px); } }
 .ut-ba { width: 100%; margin: 0; border: 0; border-radius: 0; aspect-ratio: 1440 / 900; }
@@ -724,4 +724,28 @@ blockquote + blockquote { margin-top: 26px; }
   .ut-in li { padding-top: 12px; border-top: 1px solid var(--line); } .ut-in li:first-child { padding-top: 0; border-top: 0; }
   .ut-in span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ut-c { margin-top: 2px; font-size: 16px; } .ut-c::before { content: '→ '; content: '→ ' / ''; color: #8FE3AE; }
+}
+
+/* Post-launch analytics: what it came to, the way there, and the two places where people dropped off,
+   each with its reason, its change and the screen before and after. */
+.an, .pipe.an { width: min(1180px, 100%); margin-top: 12px; }
+@media (min-width: 1001px) { .an, .pipe.an { width: min(1180px, calc(100vw - var(--left) - 236px)); } } /* clear of the longest name in the side rail */
+.an-m { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 12px; margin-top: 32px; }
+.an-m b { display: block; margin-top: 12px; font-size: clamp(21px, 2vw, 30px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; white-space: nowrap; }
+.an-m s { color: var(--muted); text-decoration-thickness: 1.5px; }
+.an-m .key { background: #A7E4C5; border-color: #A7E4C5; color: var(--bg); }
+.an-m .key .eyebrow, .an-m .key s { color: rgba(7,8,11,.66); }
+.dr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.dr .card { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.dr-t { flex: 1; padding: 22px 22px 24px; }
+.dr h3 { margin-top: 8px; }
+.dr dl { display: grid; gap: 14px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.dr dt { font: 500 10.5px/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.dr dd { margin-top: 4px; font-size: 16px; line-height: 1.4; }
+.dr .go dt { color: #8FE3AE; } .dr .go dd { font-weight: 600; }
+.dr .ba { width: 100%; margin: 0; border-top: 1px solid var(--line); border-radius: 0; }
+@media (max-width: 860px) {
+  .an-m, .dr { grid-template-columns: minmax(0, 1fr); }
+  .an-m .card { padding: 16px 18px 18px; } .an-m b { margin-top: 8px; font-size: clamp(21px, 7vw, 28px); }
+  .dr-t { padding: 18px 18px 20px; }
 }

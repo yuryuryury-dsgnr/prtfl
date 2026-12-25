@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="../../assets/images/halliburton/halliburton-hero-v5.webp">
-  <link rel="stylesheet" href="../../assets/css/case.css?v=29">
+  <link rel="stylesheet" href="../../assets/css/case.css?v=30">
   <script src="../../assets/js/handoff.js?v=7"></script>
   <script>document.documentElement.classList.add('js'); Handoff.expect();</script>
 </head>
@@ -269,11 +269,10 @@
       <div class="col">
         <span class="num rv">06</span>
         <h2 class="rv">Usability testing</h2>
-        <p class="lead rv"><b>Goal:</b> check the designs with Data POD Leads and Data Product Owners before development.</p>
+        <p class="lead rv"><b>Goal:</b> test the catalog and the flow for adding data with Data POD Leads and Data Product Owners before development.</p>
       </div>
       <div class="tb tb-u">
-        <div class="tabs" role="tablist" aria-label="Screen"><button role="tab" aria-selected="true" aria-controls="ut1" id="t-ut1">Catalog</button><button role="tab" aria-selected="false" aria-controls="ut2" id="t-ut2">Access request</button><button role="tab" aria-selected="false" aria-controls="ut3" id="t-ut3">Metadata</button></div>
-      <div class="ut" role="tabpanel" id="ut1" aria-labelledby="t-ut1">
+      <div class="ut">
         <div class="ba ut-ba" data-ba data-sway="18,97">
           <img class="ba-a" src="images/testing/cat-after-1440.webp" srcset="images/testing/cat-after-1440.webp 1440w, images/testing/cat-after.webp 2160w" sizes="(max-width: 860px) 100vw, 1180px" alt="Catalog, after the feedback" width="1440" height="900" loading="lazy" decoding="async">
           <img class="ba-b" src="images/testing/cat-before-1440.webp" srcset="images/testing/cat-before-1440.webp 1440w, images/testing/cat-before.webp 2160w" sizes="(max-width: 860px) 100vw, 1180px" alt="Catalog, before the feedback" width="1440" height="900" loading="lazy" decoding="async">
@@ -281,33 +280,9 @@
           <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
         </div>
         <ul class="ut-in">
-          <li><p class="ut-f"><span>Feedback</span>AI images were not supported</p><p class="ut-c"><span>Change</span>Icons, approved by users</p></li>
+          <li><p class="ut-f"><span>Feedback</span>Users disliked the AI images</p><p class="ut-c"><span>Change</span>Icons, approved by users</p></li>
           <li><p class="ut-f"><span>Feedback</span>Coloured badges were confusing</p><p class="ut-c"><span>Change</span>Plain badges, no colour coding</p></li>
           <li><p class="ut-f"><span>Feedback</span>Not every detail helped the search</p><p class="ut-c"><span>Change</span>Only what helps find the right data fast</p></li>
-        </ul>
-      </div>
-      <div class="ut" role="tabpanel" id="ut2" aria-labelledby="t-ut2" hidden>
-        <div class="ba ut-ba" data-ba data-sway="62,99">
-          <img class="ba-a" src="images/testing/form-after-1440.webp" srcset="images/testing/form-after-1440.webp 1440w, images/testing/form-after.webp 2160w" sizes="(max-width: 860px) 100vw, 1180px" alt="Access request, after the feedback" width="1440" height="900" loading="lazy" decoding="async">
-          <img class="ba-b" src="images/testing/form-before-1440.webp" srcset="images/testing/form-before-1440.webp 1440w, images/testing/form-before.webp 2160w" sizes="(max-width: 860px) 100vw, 1180px" alt="Access request, before the feedback" width="1440" height="900" loading="lazy" decoding="async">
-          <span class="ba-line" aria-hidden="true"></span><span class="ba-grip" aria-hidden="true">↔</span><span class="ba-tag l" aria-hidden="true">Before</span><span class="ba-tag r" aria-hidden="true">After</span>
-          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
-        </div>
-        <ul class="ut-in">
-          <li><p class="ut-f"><span>Feedback</span>Hard to tell who is who</p><p class="ut-c"><span>Change</span>Teams profile, one click away</p></li>
-          <li><p class="ut-f"><span>Feedback</span>Reasons for access were too vague</p><p class="ut-c"><span>Change</span>Purpose, usage and duration, with an example</p></li>
-        </ul>
-      </div>
-      <div class="ut" role="tabpanel" id="ut3" aria-labelledby="t-ut3" hidden>
-        <div class="ba ut-ba" data-ba data-sway="3,96">
-          <img class="ba-a" src="images/testing/meta-after-1440.webp" srcset="images/testing/meta-after-1440.webp 1440w, images/testing/meta-after.webp 2160w" sizes="(max-width: 860px) 100vw, 1180px" alt="Technical metadata, after the feedback" width="1440" height="900" loading="lazy" decoding="async">
-          <img class="ba-b" src="images/testing/meta-before-1440.webp" srcset="images/testing/meta-before-1440.webp 1440w, images/testing/meta-before.webp 2160w" sizes="(max-width: 860px) 100vw, 1180px" alt="Technical metadata, before the feedback" width="1440" height="900" loading="lazy" decoding="async">
-          <span class="ba-line" aria-hidden="true"></span><span class="ba-grip" aria-hidden="true">↔</span><span class="ba-tag l" aria-hidden="true">Before</span><span class="ba-tag r" aria-hidden="true">After</span>
-          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
-        </div>
-        <ul class="ut-in">
-          <li><p class="ut-f"><span>Feedback</span>Tab names read like code</p><p class="ut-c"><span>Change</span>Schema, Lineage, Sample data, Details</p></li>
-          <li><p class="ut-f"><span>Feedback</span>So did the column titles</p><p class="ut-c"><span>Change</span>Column, Type, Description, Tags</p></li>
         </ul>
       </div>
       </div>
@@ -333,29 +308,37 @@
       <div class="col">
         <span class="num rv">08</span>
         <h2 class="rv">Post-launch Analytics</h2>
-        <p class="lead rv">After launch I set up product analytics in PostHog — funnels like Amplitude and session replays like Hotjar, in one tool. Every change went the same way: find where people drop off, learn why, test the fix with users, then prove it with an A/B test.</p>
-        <div class="stack hx">
-          <div class="card vps rv"><span class="eyebrow">Metrics we improved</span><dl class="vps">
-            <div><dt>Sign-up conversion</dt><dd>From the first visit to a completed sign-up.</dd></div>
-            <div><dt>Activation rate</dt><dd>New users who reach the first value: a data product found and access requested.</dd></div>
-            <div><dt>Retention / churn</dt><dd>Who comes back week after week, and where people drop off for good.</dd></div>
-          </dl></div>
-          <div class="card vps rv"><span class="eyebrow">Tools</span><dl class="vps">
-            <div><dt>PostHog · tracking plan</dt><dd>Events from a tracking plan, built into funnels, cohorts and retention.</dd></div>
-            <div><dt>In-app surveys</dt><dd>A short survey pops up when someone leaves mid-flow.</dd></div>
-            <div><dt>Maze</dt><dd>Records the moderated usability tests: clicks, mouse paths, misclicks.</dd></div>
-            <div><dt>A/B tests</dt><dd>Half of the users get the new design, for about a month.</dd></div>
-          </dl></div>
-          <div class="card rv"><span class="eyebrow">How a metric gets better</span>
-            <ol class="loop" id="cyc">
-              <li><b>Pick the metric</b></li>
-              <li><b>Find where</b></li>
-              <li><b>Find why</b></li>
-              <li><b>Hypothesis</b></li>
-              <li><b>Design</b></li>
-              <li><b>A/B test</b></li>
-              <li><b>Measure</b></li>
-            </ol></div>
+        <p class="lead rv"><b>Goal:</b> find where people get stuck between search and access.</p>
+      </div>
+      <div class="an an-m">
+        <div class="card key rv"><span class="eyebrow">Business users requesting data</span><b><s>4%</s> → 12%</b></div>
+        <div class="card rv"><span class="eyebrow">Time to find data</span><b><s>Weeks</s> → under 5 min</b></div>
+        <div class="card rv"><span class="eyebrow">Time to get access</span><b><s>Months</s> → days</b></div>
+      </div>
+      <div class="an pipe rv">
+        <div><b>Tracking plan</b><span>Key events, added to the code by developers</span></div>
+        <div><b>Two PostHog funnels</b><span>Consumers and providers, end to end</span></div>
+        <div><b>Email campaign</b><span>One month of data</span></div>
+        <div><b>Breakdowns</b><span>User role, data type, sensitivity</span></div>
+      </div>
+      <div class="an dr">
+        <div class="card rv">
+          <div class="dr-t"><span class="eyebrow">Drop-off 1</span><h3>Data page → Request access</h3><dl><div><dt>Who</dt><dd>Mostly business users</dd></div><div><dt>Why</dt><dd>They didn’t understand the technical metadata</dd></div><div class="go"><dt>Change</dt><dd>Friendly titles and descriptions</dd></div></dl></div>
+        <div class="ba ut-ba" data-ba data-sway="3,96">
+          <img class="ba-a" src="images/testing/meta-after-1440.webp" srcset="images/testing/meta-after-1440.webp 1440w, images/testing/meta-after.webp 2160w" sizes="(max-width: 860px) 92vw, 590px" alt="Technical metadata, after the feedback" width="1440" height="900" loading="lazy" decoding="async">
+          <img class="ba-b" src="images/testing/meta-before-1440.webp" srcset="images/testing/meta-before-1440.webp 1440w, images/testing/meta-before.webp 2160w" sizes="(max-width: 860px) 92vw, 590px" alt="Technical metadata, before the feedback" width="1440" height="900" loading="lazy" decoding="async">
+          <span class="ba-line" aria-hidden="true"></span><span class="ba-grip" aria-hidden="true">↔</span><span class="ba-tag l" aria-hidden="true">Before</span><span class="ba-tag r" aria-hidden="true">After</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+        </div>
+        </div>
+        <div class="card rv">
+          <div class="dr-t"><span class="eyebrow">Drop-off 2</span><h3>Request sent → Approved</h3><dl><div><dt>Where</dt><dd>Mostly sensitive data</dd></div><div><dt>Why</dt><dd>Product owners knew too little about the requestor</dd></div><div class="go"><dt>Change</dt><dd>Purpose, usage and duration, plus a Teams profile</dd></div></dl></div>
+        <div class="ba ut-ba" data-ba data-sway="62,99">
+          <img class="ba-a" src="images/testing/form-after-1440.webp" srcset="images/testing/form-after-1440.webp 1440w, images/testing/form-after.webp 2160w" sizes="(max-width: 860px) 92vw, 590px" alt="Access request, after the feedback" width="1440" height="900" loading="lazy" decoding="async">
+          <img class="ba-b" src="images/testing/form-before-1440.webp" srcset="images/testing/form-before-1440.webp 1440w, images/testing/form-before.webp 2160w" sizes="(max-width: 860px) 92vw, 590px" alt="Access request, before the feedback" width="1440" height="900" loading="lazy" decoding="async">
+          <span class="ba-line" aria-hidden="true"></span><span class="ba-grip" aria-hidden="true">↔</span><span class="ba-tag l" aria-hidden="true">Before</span><span class="ba-tag r" aria-hidden="true">After</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+        </div>
         </div>
       </div>
     </section>
