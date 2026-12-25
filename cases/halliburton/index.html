@@ -272,7 +272,8 @@
         <p class="lead rv"><b>Goal:</b> test the catalog and the flow for adding data with Data POD Leads and Data Product Owners before development.</p>
       </div>
       <div class="tb tb-u">
-      <div class="ut">
+        <div class="tabs" role="tablist" aria-label="Screen"><button role="tab" aria-selected="true" aria-controls="ut1" id="t-ut1">Catalog</button><button role="tab" aria-selected="false" aria-controls="ut2" id="t-ut2">Add data</button></div>
+      <div class="ut" role="tabpanel" id="ut1" aria-labelledby="t-ut1">
         <div class="ba ut-ba" data-ba data-sway="18,97">
           <img class="ba-a" src="images/testing/cat-after-1440.webp" srcset="images/testing/cat-after-1440.webp 1440w, images/testing/cat-after.webp 2160w" sizes="(max-width: 860px) 100vw, 1180px" alt="Catalog, after the feedback" width="1440" height="900" loading="lazy" decoding="async">
           <img class="ba-b" src="images/testing/cat-before-1440.webp" srcset="images/testing/cat-before-1440.webp 1440w, images/testing/cat-before.webp 2160w" sizes="(max-width: 860px) 100vw, 1180px" alt="Catalog, before the feedback" width="1440" height="900" loading="lazy" decoding="async">
@@ -283,6 +284,18 @@
           <li><p class="ut-f"><span>Feedback</span>Users disliked the AI images</p><p class="ut-c"><span>Change</span>Icons, approved by users</p></li>
           <li><p class="ut-f"><span>Feedback</span>Coloured badges were confusing</p><p class="ut-c"><span>Change</span>Plain badges, no colour coding</p></li>
           <li><p class="ut-f"><span>Feedback</span>Not every detail helped the search</p><p class="ut-c"><span>Change</span>Only what helps find the right data fast</p></li>
+        </ul>
+      </div>
+      <div class="ut" role="tabpanel" id="ut2" aria-labelledby="t-ut2" hidden>
+        <div class="ba ut-ba" data-ba data-sway="50,99">
+          <img class="ba-a" src="images/testing/add-after-1440.webp" srcset="images/testing/add-after-1440.webp 1440w, images/testing/add-after.webp 2160w" sizes="(max-width: 860px) 100vw, 1180px" alt="Add data, after the feedback" width="1440" height="900" loading="lazy" decoding="async">
+          <img class="ba-b" src="images/testing/add-before-1440.webp" srcset="images/testing/add-before-1440.webp 1440w, images/testing/add-before.webp 2160w" sizes="(max-width: 860px) 100vw, 1180px" alt="Add data, before the feedback" width="1440" height="900" loading="lazy" decoding="async">
+          <span class="ba-line" aria-hidden="true"></span><span class="ba-grip" aria-hidden="true">↔</span><span class="ba-tag l" aria-hidden="true">Before</span><span class="ba-tag r" aria-hidden="true">After</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+        </div>
+        <ul class="ut-in">
+          <li><p class="ut-f"><span>Feedback</span>Hard to see what’s OK and what’s not</p><p class="ut-c"><span>Change</span>Detailed validation, field by field</p></li>
+          <li><p class="ut-f"><span>Feedback</span>No need for AI thumbnails</p><p class="ut-c"><span>Change</span>Removed, as in the catalog</p></li>
         </ul>
       </div>
       </div>
