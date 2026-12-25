@@ -442,14 +442,16 @@ ul.plain li:first-child { border-top: 0; }
 }
 
 /* hand-off */
-.pipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 30px; width: min(1000px, 100%); }
-.pipe div { padding: 18px; border: 1px solid var(--line); background: var(--card); position: relative; }
-.pipe div:first-child { border-radius: 14px 0 0 14px; } .pipe div:last-child { border-radius: 0 14px 14px 0; }
-.pipe div + div { border-left: 0; }
-.pipe b { display: block; font-size: 15px; font-weight: 600; }
+/* one card, its steps side by side: an arrow stands in the gap between two of them, with nothing behind it */
+.pipe { display: grid; grid-template-columns: repeat(4, 1fr); width: min(1000px, 100%); margin-top: 30px; padding: 20px 6px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.pipe div { position: relative; padding: 0 20px; }
+.pipe b { display: block; font-size: 15px; font-weight: 600; line-height: 1.4; }
 .pipe span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
-.pipe div + div::before { content: '→'; position: absolute; left: -9px; top: 50%; transform: translateY(-50%); background: var(--bg); color: var(--muted); font-size: 13px; padding: 2px 0; }
-@media (max-width: 760px) { .pipe { grid-template-columns: 1fr; } .pipe div, .pipe div:first-child, .pipe div:last-child { border-radius: 0; border-left: 1px solid var(--line); border-top: 0; } .pipe div:first-child { border-radius: 14px 14px 0 0; border-top: 1px solid var(--line); } .pipe div:last-child { border-radius: 0 0 14px 14px; } .pipe div + div::before { content: '↓'; left: 18px; top: -11px; transform: none; } }
+.pipe div + div::before { content: '→'; content: '→' / ''; position: absolute; left: 0; top: 0; width: 20px; margin-left: -10px; font-size: 15px; line-height: 1.4; text-align: center; color: var(--muted); }
+@media (max-width: 760px) {
+  .pipe { grid-template-columns: 1fr; gap: 34px; padding: 18px 0; } .pipe div { padding: 0 18px; }
+  .pipe div + div::before { content: '↓'; content: '↓' / ''; left: 18px; top: -27px; width: auto; margin: 0; }
+}
 
 /* post-launch */
 /* feedback-driven iteration: four steps round a loop, the one in hand lit as it comes round */
