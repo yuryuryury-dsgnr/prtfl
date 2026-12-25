@@ -92,7 +92,7 @@ ul.plain li:first-child { border-top: 0; }
 @media (prefers-reduced-motion: reduce) { .js .rv, .js .shot.rv { opacity: 1; transform: none; transition: none; } }
 
 /* hero */
-.hero { padding-top: 18vh; min-height: auto; padding-bottom: 6vh; }
+.hero { padding-top: max(18vh, 104px); min-height: auto; padding-bottom: 6vh; }
 .hero h1 { font-size: clamp(48px, 8.6vw, 140px); font-weight: 700; letter-spacing: -0.055em; line-height: .9; }
 .hero .lead { max-width: 640px; }
 .meta { display: grid; grid-template-columns: repeat(5, auto); gap: 14px 36px; margin-top: 40px; max-width: 1100px; }
@@ -588,7 +588,7 @@ blockquote + blockquote { margin-top: 26px; }
 .next .ct { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 500; }
 .next .ct a { border-bottom: 1px solid rgba(233,236,242,.35); }
 
-@media (max-width: 860px) { .sec { padding-top: 16vh; min-height: 100vh; } }
+@media (max-width: 860px) { .sec { padding-top: 16vh; min-height: 100vh; } .hero { padding-top: max(16vh, 96px); min-height: auto; } }
 
 /* a sheet wider than its box: the edge that still hides more of it is shaded, the left one from where the
    pinned column ends (--hx-l), so the cut reads as more to swipe; a sheet run edge to edge shades the screen's edges */
