@@ -140,8 +140,6 @@ ul.plain li:first-child { border-top: 0; padding-top: 0; } ul.plain li:last-chil
 .meta dt { font: 500 11px/1.4 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
 .meta dd { font-size: 14.5px; margin-top: 6px; }
 @media (max-width: 900px) { .meta { grid-template-columns: 1fr 1fr; } }
-.nda { display: flex; gap: 10px; align-items: center; margin-top: var(--s-text); font-size: 13px; color: var(--muted); }
-.nda i { font: normal 500 10px/1 var(--mono); border: 1px solid var(--line); border-radius: 4px; padding: 4px 5px; }
 .hero-fig { margin: var(--s-sub) 0 0; border-radius: 18px; overflow: hidden; aspect-ratio: var(--ar, 2425 / 1364); max-width: var(--wide); background: #1a1c22; will-change: opacity; }
 .hero-fig img { width: 100%; height: 100%; object-fit: cover; }
 /* a hero that plays: the poster holds the place, the film fades in over it once it has frames */
@@ -154,7 +152,7 @@ ul.plain li:first-child { border-top: 0; padding-top: 0; } ul.plain li:last-chil
 /* (between two cards the arrow is the gap) */
 .stack > .arrow { margin: calc(-1 * var(--s-cards)) 0; }
 /* the whole case in three cards: the problem, the solution and, on light, the result */
-.psr { --ar: clamp(28px, 3vw, 44px); display: grid; grid-template-columns: minmax(0, 1fr) var(--ar) minmax(0, 1fr) var(--ar) minmax(0, 1.35fr); margin-top: var(--s-block); width: var(--wide); }
+.psr { --ar: clamp(28px, 3vw, 44px); display: grid; grid-template-columns: minmax(0, 1fr) var(--ar) minmax(0, 1fr) var(--ar) minmax(0, 1.35fr); margin-top: var(--s-block); width: var(--wide); position: relative; z-index: 1; }
 .psr .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 190px; }
 .psr h3 { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.08; }
 .psr .arrow { place-self: center; padding: 0; }
@@ -162,12 +160,26 @@ ul.plain li:first-child { border-top: 0; padding-top: 0; } ul.plain li:last-chil
 .psr .result { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 .psr .result .eyebrow { color: rgba(7,8,11,.66); }
 .psr .result h3 { font-size: clamp(30px, 3vw, 43px); letter-spacing: -.045em; }
-@media (max-width: 1200px) {
-  .psr { grid-template-columns: minmax(0, 1fr); width: var(--col); }
-  .psr .card { min-height: 0; }
-  .psr .arrow { padding: 3px 0; }
-  .psr .arrow::before { content: '↓'; }
-  .psr .result h3 { font-size: min(8.4vw, 44px); }
+/* the facts under them: one line each, the name on the left, the value on the right */
+.facts { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(3, auto); column-gap: var(--s-block); margin-top: var(--s-text); width: var(--wide);
+  background: rgba(7,8,11,.8); box-shadow: 0 0 26px 14px rgba(7,8,11,.8); } /* the text stands clear of the dots behind it */
+.facts > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: center; min-height: 54px; padding: 12px 0; border-top: 1px solid var(--line); }
+.facts > div:nth-child(3n) { border-bottom: 1px solid var(--line); }
+.facts dt { font: 500 11px/1.4 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.facts dd { font-size: 15px; line-height: 1.45; }
+/* on a phone the problem and the solution share a row, the result takes the next one */
+@media (max-width: 860px) {
+  .psr { --ar: 28px; grid-template-columns: minmax(0, 1fr) var(--ar) minmax(0, 1fr); grid-template-rows: auto var(--ar) auto; width: var(--col); }
+  .psr .card { min-height: 112px; padding: 16px; }
+  .psr h3 { font-size: clamp(16px, 5vw, 24px); }
+  .psr .arrow:nth-of-type(2) { grid-column: 1 / -1; }
+  .psr .arrow:nth-of-type(2)::before { content: '↓'; }
+  .psr .result { grid-column: 1 / -1; min-height: 0; gap: var(--s-in); padding: var(--s-pad); }
+  .psr .result h3 { font-size: min(9.2vw, 48px); }
+  .facts { display: block; width: var(--col); }
+  .facts > div { grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: baseline; min-height: 0; padding: 11px 0; }
+  .facts > div:nth-child(3) { border-bottom: 0; }
+  .facts dd { font-size: 14.5px; }
 }
 
 /* roadmap */
