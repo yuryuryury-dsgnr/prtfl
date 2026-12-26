@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="../../assets/images/rebalancer/rebalancer-poster-flow3.jpg">
-  <link rel="stylesheet" href="../../assets/css/case.css?v=32">
+  <link rel="stylesheet" href="../../assets/css/case.css?v=33">
   <script src="../../assets/js/handoff.js?v=7"></script>
   <script>document.documentElement.classList.add('js'); Handoff.expect();</script>
 </head>
@@ -57,7 +57,7 @@
     </section>
 
     <!-- 01 -->
-    <section class="sec brief" data-scene="1" id="problem" data-title="Problem">
+    <section class="sec" data-scene="1" id="problem" data-title="Problem">
       <div class="col">
         <span class="num rv">01</span>
         <h2 class="rv">Problem &amp; Context</h2>
@@ -86,7 +86,7 @@
       <div class="col">
         <span class="num rv">03</span>
         <h2 class="rv">Research</h2>
-        <h3 class="rv" style="margin-top:40px">Market analysis</h3>
+        <h3 class="rv">Market analysis</h3>
       </div>
       <div class="cmp-wrap rv">
         <div class="cmp-sheet" tabindex="0" role="group" aria-label="Market analysis — scrollable" data-hxs="thead th:not(.who)">
@@ -106,14 +106,14 @@
         <div class="mkey" aria-hidden="true"><span><i class="mk y"></i>Does it</span><span><i class="mk p"></i>Partly</span><span><i class="mk n"></i>Doesn't</span></div>
       </div>
       <div class="col">
-        <h3 class="rv" style="margin-top:56px">User personas — 3 groups</h3>
+        <h3 class="rv">User personas — 3 groups</h3>
         <div class="personas hx" id="personas">
           <div class="card persona rv" data-g="0"><i style="background:#8FD3FF">G1</i><h3>Crypto investor</h3><p><b>Who</b>Holds several alts and moves between them on the pair's ratio, not the dollar price.</p><p><b>Pain</b>No exchange or wallet shows ALT/ALT directly — you read two USDT prices and divide them yourself.</p></div>
           <div class="card persona rv" data-g="1"><i style="background:#FFD08A">G2</i><h3>Experienced rebalancer</h3><p><b>Who</b>Follows the ratio by hand — a spreadsheet, or arithmetic in their head — and keeps coming back to check.</p><p><b>Pain</b>It all rests on remembering to look. Nothing watches the number, so the moment can pass unnoticed.</p></div>
           <div class="card persona rv" data-g="2"><i style="background:#B8F0C9">G3</i><h3>Technical trader</h3><p><b>Who</b>Technical enough to chart a spread in TradingView or write their own indicator.</p><p><b>Pain</b>The workaround never becomes a product: TradingView advises against alerts on spread charts, and a script needs an account and setup.</p></div>
         </div>
 
-        <h3 class="rv" style="margin-top:56px">User flows — 6 flows</h3>
+        <h3 class="rv">User flows — 6 flows</h3>
         <div class="tabs rv" role="tablist" aria-label="Flow">
           <button role="tab" aria-selected="true" aria-controls="f1" id="t-f1">Discovery</button>
           <button role="tab" aria-selected="false" aria-controls="f2" id="t-f2">Create pair</button>
@@ -221,9 +221,9 @@
           <figure class="shot rv"><button class="shot-f" type="button" data-i="3" style="--sr:450/920" aria-label="Pair screen — open full size"><img src="../../assets/images/rebalancer/rebalancer-pair-detail.webp" alt="The SOL/XRP pair screen with its ratio chart and a tracked-coins block restating each holding in the other coin" loading="lazy" width="450" height="920"></button><figcaption><span>04</span><b>Pair screen</b> — both holdings restated in the coin on the other side</figcaption></figure>
         </div>
       </div>
-      <div class="col" style="margin-top:64px">
+      <div class="col sub">
         <div class="card rv"><span class="eyebrow">Biggest challenge</span>
-          <p style="margin-top:10px">The alert is the product, and an alert has to arrive with the app closed — that one requirement pulled a backend behind a one-person design project. Price sources that answer a phone refuse a data centre, iOS background refresh cannot be trusted, and an alert that has fired must not fire again: every one of those is a server problem, not a screen.</p>
+          <p>The alert is the product, and an alert has to arrive with the app closed — that one requirement pulled a backend behind a one-person design project. Price sources that answer a phone refuse a data centre, iOS background refresh cannot be trusted, and an alert that has fired must not fire again: every one of those is a server problem, not a screen.</p>
           <div class="chips"><span>Cloudflare Workers</span><span>Cron Triggers</span><span>KV</span><span>D1</span><span>R2</span><span>Expo Push</span><span>APNs</span><span>Pages</span><span>StoreKit 2</span></div>
         </div>
       </div>
@@ -236,13 +236,13 @@
         <h2 class="rv">Testing</h2>
         <p class="lead rv">Two rounds through TestFlight, on other people's phones. Each flow gave up one thing I had assumed, and each one changed the build.</p>
         <div class="stack hx">
-          <div class="card rv"><span class="eyebrow">01</span><h3 style="margin-top:8px">Creating a pair</h3>
+          <div class="card rv"><span class="eyebrow">01</span><h3>Creating a pair</h3>
             <dl class="fc"><div class="f"><dt>Found</dt><dd>Nobody could see how to enter the amounts they hold from the watchlist.</dd></div><div class="c"><dt>Changed</dt><dd>A prompt button on the watchlist, so holdings go in without leaving the screen you are on.</dd></div></dl></div>
-          <div class="card rv"><span class="eyebrow">02</span><h3 style="margin-top:8px">Living with the watchlist</h3>
+          <div class="card rv"><span class="eyebrow">02</span><h3>Living with the watchlist</h3>
             <dl class="fc"><div class="f"><dt>Found</dt><dd>The first thing people reached for was reordering the cards.</dd></div><div class="c"><dt>Changed</dt><dd>Press and hold to drag — the order of the list is the user's, not mine.</dd></div></dl></div>
-          <div class="card rv"><span class="eyebrow">03</span><h3 style="margin-top:8px">Pair detail and the simulator</h3>
+          <div class="card rv"><span class="eyebrow">03</span><h3>Pair detail and the simulator</h3>
             <dl class="fc"><div class="f"><dt>Found</dt><dd>People expected the app to remember their holdings and carry them into the simulator.</dd></div><div class="c"><dt>Changed</dt><dd>A MAX button that fills in the saved holding, so the simulator starts from real numbers.</dd></div></dl></div>
-          <div class="card rv"><span class="eyebrow">04</span><h3 style="margin-top:8px">Hitting the free limits</h3>
+          <div class="card rv"><span class="eyebrow">04</span><h3>Hitting the free limits</h3>
             <dl class="fc"><div class="f"><dt>Found</dt><dd>The paywall landed out of nowhere and read as a wall.</dd></div><div class="c"><dt>Changed</dt><dd>A plain note that the free limit is reached first, with a way to read about Pro — so going further is a choice, not an ambush.</dd></div></dl></div>
         </div>
       </div>
@@ -268,7 +268,7 @@
         <span class="num rv">07</span>
         <h2 class="rv">Analytics and post-launch research</h2>
         <p class="lead rv">Analytics is in place and the reading of reviews and channels carries on. The question it has to answer first: whether a first alert leads to a second — the signal that it has entered someone's routine.</p>
-        <div class="card rv" style="margin-top:32px"><span class="eyebrow">First questions</span>
+        <div class="card rv"><span class="eyebrow">First questions</span>
           <ul class="plain"><li>Whether a first alert leads to a second</li><li>Which flow people stop at</li><li>Whether the free limits sit in the right place</li></ul>
         </div>
       </div>
@@ -280,7 +280,7 @@
         <span class="num rv">08 — Outcome</span>
         <p class="big rv">It's live. One person took it from concept to the App Store — design, app, backend, delivery.</p>
         <p class="lead rv">What it settles into in daily use is the next thing to measure.</p>
-        <span class="num rv" style="margin-top:12vh">09 — Reflection</span>
+        <span class="num part rv">09 — Reflection</span>
         <blockquote class="rv">The backend was bigger than I scoped. Next time I’d size the invisible parts first.</blockquote>
         <blockquote class="rv">With AI I shipped end-to-end what would take a team — but only the parts I understood.</blockquote>
       </div>
