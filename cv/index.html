@@ -9,6 +9,11 @@
   properties on .cv-sheet, and the screen-only block loosens the same tokens for
   reading. After editing, run the build script: it refuses to publish a CV that
   has stopped fitting one page.
+
+  Two résumés live here, Lead and Senior, switched by the tabs over the sheet
+  (body[data-cv], or ?cv=lead / ?cv=senior in the address). What is the same in
+  both is written once; what differs carries data-for="lead" or
+  data-for="senior". Each has its own PDF, and the build script makes both.
 -->
 <html lang="en">
 <head>
@@ -17,14 +22,14 @@
   <!-- Deliberately kept out of search results: the sheet carries a phone number. -->
   <meta name="robots" content="noindex, nofollow">
   <title>CV — Yurii Fokin</title>
-  <meta name="description" content="Curriculum vitae of Yurii Fokin, Senior Product Designer with nine years across enterprise tools, mobile apps and design systems.">
+  <meta name="description" content="Curriculum vitae of Yurii Fokin, Product Designer with nine years across enterprise tools, mobile apps and design systems.">
   <link rel="canonical" href="https://yuryury.com/cv/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yurii Fokin">
   <meta property="og:title" content="CV — Yurii Fokin">
-  <meta property="og:description" content="Curriculum vitae of Yurii Fokin, Senior Product Designer with nine years across enterprise tools, mobile apps and design systems.">
+  <meta property="og:description" content="Curriculum vitae of Yurii Fokin, Product Designer with nine years across enterprise tools, mobile apps and design systems.">
   <meta property="og:url" content="https://yuryury.com/cv/">
   <meta property="og:image" content="https://yuryury.com/assets/images/og-default-v3.png">
   <meta property="og:image:width" content="1200">
@@ -79,18 +84,42 @@
     }
     .cv-intro p { font-size: 17px; color: #666666; max-width: 620px; }
 
-    .cv-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
+    .cv-intro .cv-actions-note { font-size: 13px; max-width: none; }
+
+    /* The two résumés, and what can be done with the one that is open */
+    .cv-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px 24px;
+      border-bottom: 1px solid rgba(0,0,0,0.08); margin-bottom: 20px;
+    }
+    .cv-tabs { display: flex; gap: 28px; }
+    .cv-tab {
+      position: relative; padding: 18px 0; border: 0; background: none; cursor: pointer;
+      font: inherit; font-size: 16px; font-weight: 500; line-height: 1.4; color: #666666;
+      transition: color 200ms ease;
+    }
+    .cv-tab:hover, .cv-tab[aria-selected="true"] { color: #1A1A1A; }
+    .cv-tab::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+      background: #1A1A1A; transform: scaleX(0); transition: transform 300ms cubic-bezier(.3,.7,.2,1);
+    }
+    .cv-tab[aria-selected="true"]::after { transform: none; }
+    .cv-tab:focus-visible { outline: 2px solid #1A1A1A; outline-offset: -4px; border-radius: 8px; }
+
+    body[data-cv="lead"] [data-for="senior"],
+    body[data-cv="senior"] [data-for="lead"] { display: none; }
+
+    .cv-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     .cv-btn {
       display: inline-flex; align-items: center; gap: 8px;
-      font-size: 14px; font-weight: 500;
-      padding: 11px 18px; border-radius: 100px;
+      font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+      padding: 10px 18px; border: 1px solid transparent; border-radius: 100px; white-space: nowrap;
       background: #1A1A1A; color: #FCFCFC;
       transition: background 200ms ease;
     }
     .cv-btn:hover { background: #3A3A3A; }
     .cv-btn--ghost {
       background: transparent; color: #1A1A1A;
-      border: 1px solid rgba(0,0,0,0.14);
+      border-color: rgba(0,0,0,0.14);
     }
     .cv-btn--ghost:hover { background: rgba(0,0,0,0.04); }
     .cv-actions-note { font-size: 13px; color: #666666; }
@@ -334,6 +363,11 @@
         .topnav { padding: 16px 0; }
         .cv-intro { padding: 40px 0 24px; }
         .cv-intro h1 { font-size: 36px; }
+        /* tabs share the width in halves, the buttons stand under them */
+        .cv-bar { flex-direction: column-reverse; align-items: stretch; }
+        .cv-tabs { gap: 0; }
+        .cv-tab { flex: 1 1 0; padding: 14px 4px; font-size: 15px; }
+        .cv-btn { flex: 1 1 auto; justify-content: center; }
         body[data-view="site"] .cv-sheet { --card-pad: 20px; --fs-role: 20px; --fs-h2: 20px; --fs-job: 17px; }
         body[data-view="site"] .cv-head-inner { flex-direction: column; gap: 16px; }
         body[data-view="site"] .cv-contacts { gap: 14px 24px; }
@@ -359,7 +393,7 @@
        sheet. This only strips the site chrome and gets out of the way. */
     @page { size: A4; margin: 0; }
     @media print {
-      .topnav, .cv-intro, .footer { display: none !important; }
+      .topnav, .cv-intro, .cv-bar, .footer { display: none !important; }
       html, body { background: #FCFCFC; }
       body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       /* The sheet is the page: nothing above it may add width or offset, so the
@@ -493,7 +527,7 @@
     }
   </style>
 </head>
-<body data-view="site">
+<body data-view="site" data-cv="lead">
 
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -514,7 +548,7 @@
 
   <div class="navoverlay" id="navOverlay" aria-hidden="true" tabindex="-1">
       <nav class="navoverlay-inner" aria-label="Menu">
-        <a class="navitem" href="/assets/CV_Yurii_Designer.pdf" download="CV_Yurii_Designer.pdf"><span class="navitem-num">01</span><span class="navitem-mask"><span class="navitem-text">Download CV &#8595;</span></span></a>
+        <a class="navitem js-pdf" href="../assets/CV_Yurii_Lead_Product_Designer.pdf" download><span class="navitem-num">01</span><span class="navitem-mask"><span class="navitem-text">Download CV &#8595;</span></span></a>
         <a class="navitem" href="mailto:yuryuryury@icloud.com"><span class="navitem-num">02</span><span class="navitem-mask"><span class="navitem-text">Get in touch &#8594;</span></span></a>
       </nav>
       <div class="navoverlay-foot">
@@ -529,17 +563,26 @@
   <section class="cv-intro">
     <div class="container">
       <h1>CV</h1>
-      <div class="cv-actions">
-        <button type="button" class="cv-btn" id="a4Btn">Preview as A4 ⤢</button>
-        <a href="../assets/CV_Yurii_Designer.pdf" download="CV_Yurii_Designer.pdf" class="cv-btn cv-btn--ghost">Download PDF ↓</a>
-        <span class="cv-actions-note">Working page — nothing links here. Run <code>tools/build-cv-pdf.sh</code> to publish the PDF.</span>
-      </div>
+      <p class="cv-actions-note">Working page — nothing links here. Run <code>tools/build-cv-pdf.sh</code> to publish both PDFs.</p>
     </div>
   </section>
 
   <!-- THE SHEET -->
+  <div class="container">
+    <div class="cv-bar">
+      <div class="cv-tabs" role="tablist" aria-label="CV version">
+        <button type="button" class="cv-tab" role="tab" id="tab-lead" data-tab="lead" aria-controls="cvContainer" aria-selected="true">Lead Product Designer</button>
+        <button type="button" class="cv-tab" role="tab" id="tab-senior" data-tab="senior" aria-controls="cvContainer" aria-selected="false" tabindex="-1">Senior Product Designer</button>
+      </div>
+      <div class="cv-actions">
+        <button type="button" class="cv-btn" id="a4Btn">Preview as A4 ⤢</button>
+        <a href="../assets/CV_Yurii_Lead_Product_Designer.pdf" download class="cv-btn cv-btn--ghost js-pdf">Download PDF ↓</a>
+      </div>
+    </div>
+  </div>
+
   <div class="cv-stage">
-    <div class="container" id="cvContainer">
+    <div class="container" id="cvContainer" role="tabpanel" aria-labelledby="tab-lead">
       <article class="cv-sheet" id="cvSheet">
 
         <!-- HEADER CARD -->
@@ -548,7 +591,7 @@
             <img class="cv-photo" src="../assets/images/cv/yurii-fokin.webp" alt="Yurii Fokin" width="600" height="600">
             <div class="cv-id">
               <p class="cv-name">Yurii Fokin</p>
-              <p class="cv-role"><strong>Senior Product Designer</strong> · 9 years of experience</p>
+              <p class="cv-role"><strong><span data-for="lead">Lead Product Designer</span><span data-for="senior">Senior Product Designer</span></strong> · 9 years of experience</p>
               <ul class="cv-contacts">
                 <li>
                   <span class="cv-contact-label">LinkedIn</span>
@@ -601,18 +644,29 @@
                 <p class="cv-job-title"><strong>Lead Product Designer</strong> at DXC Luxoft, client Halliburton (remote)</p>
                 <p class="cv-job-dates">February 2023 – October 2026 · 3 years 9 months</p>
               </div>
-              <ul class="cv-list">
-                <li><strong>Defined UX strategy</strong> aligning between user and business sides;</li>
-                <li><strong>Led end-to-end product design process</strong> from discovery to delivery;</li>
-                <li><strong>Conducted user research</strong>, forming persona groups, user journey maps and user flows;</li>
-                <li><strong>Collaborated with cross functional teams</strong>;</li>
-                <li><strong>Hired, onboarded and mentored designers</strong>, resulting in 2 promotions to Mid and Senior levels;</li>
-                <li><strong>Developed AI-generated and Figma prototypes</strong>, including wireframes and mockups;</li>
-                <li><strong>Built design system</strong>, ensuring scalability and consistency across projects;</li>
-                <li><strong>Planned and conducted usability testing</strong> and feedback sessions;</li>
-                <li><strong>Set up post-launch analytics</strong> in PostHog with a tracking plan, exit surveys and Maze usability tests; ran A/B tests, improving sign-up conversion, activation and retention;</li>
-                <li><strong>Implemented task-tracking board</strong>, improving cross-team visibility;</li>
-                <li><strong>Organized and conducted team building events</strong> “UX coffee” for design department (20+ designers);</li>
+              <ul class="cv-list" data-for="lead">
+                <li><strong>Led product design of Data Marketplace</strong> end to end: people find data in under 5 minutes instead of weeks and get access in days instead of months;</li>
+                <li><strong>Defined UX strategy</strong>, aligning user needs with business goals;</li>
+                <li><strong>Hired, onboarded and mentored designers</strong>: 2 were promoted, to Mid and Senior levels;</li>
+                <li><strong>Worked with a cross-functional team</strong>: 3 developers, PO, AI lead and Technology Director;</li>
+                <li><strong>Implemented a task-tracking board</strong>, improving cross-team visibility;</li>
+                <li><strong>Organized “UX coffee”</strong>, team-building events for the design department (20+ designers);</li>
+                <li><strong>Built the design system</strong>, keeping projects consistent and easy to scale;</li>
+                <li><strong>Led user research and usability testing</strong>: 4 persona groups, journey maps, user flows, 2 test rounds;</li>
+                <li><strong>Aligned with developers on a new hand-off</strong>: they connect to Figma through MCP and build from it;</li>
+                <li><strong>Set up post-launch analytics</strong> in PostHog with a tracking plan, funnels and A/B tests; access request conversion grew from 4% to 12%.</li>
+              </ul>
+              <ul class="cv-list" data-for="senior">
+                <li><strong>Designed Data Marketplace end to end</strong>, from discovery to post-launch: people find data in under 5 minutes instead of weeks and get access in days instead of months;</li>
+                <li><strong>Conducted user research</strong> with 10 people in 4 roles: persona groups, journey maps and user flows;</li>
+                <li><strong>Defined UX strategy</strong>, aligning user needs with business goals;</li>
+                <li><strong>Created AI-generated and Figma prototypes</strong>, from wireframes to final mockups;</li>
+                <li><strong>Built the design system</strong> with three tiers of tokens, light and dark themes;</li>
+                <li><strong>Planned and ran usability testing</strong>: 2 rounds with 10 users, moderated, recorded in Maze;</li>
+                <li><strong>Handed off to developers through Figma MCP</strong>: they connect to the file and build from it;</li>
+                <li><strong>Set up post-launch analytics</strong> in PostHog with a tracking plan, funnels, exit surveys and A/B tests, improving sign-up conversion, activation and retention; access request conversion grew from 4% to 12%;</li>
+                <li><strong>Worked with a cross-functional team</strong>: 3 developers, PO, AI lead and Technology Director;</li>
+                <li><strong>Mentored designers</strong>: 2 were promoted, to Mid and Senior levels.</li>
               </ul>
             </div>
 
@@ -623,11 +677,11 @@
               </div>
               <ul class="cv-list">
                 <li><strong>Conducted user research</strong> at all stages of the project;</li>
-                <li><strong>Analyzed competitors</strong> and comparative analysis based on competitors;</li>
-                <li><strong>Created user personas</strong> and conducted in-depth user interview;</li>
-                <li><strong>Formed user stories</strong>;</li>
-                <li><strong>Created CJM customer journey maps</strong>;</li>
-                <li><strong>Supported design system</strong>;</li>
+                <li><strong>Analyzed competitors</strong> and ran comparative analysis;</li>
+                <li><strong>Created user personas</strong> and conducted in-depth user interviews;</li>
+                <li><strong>Wrote user stories</strong>;</li>
+                <li><strong>Created customer journey maps</strong>;</li>
+                <li><strong>Supported the design system</strong>;</li>
                 <li><strong>Created wireframes and mockups</strong>;</li>
                 <li><strong>Created lo-fi &amp; hi-fi prototypes</strong>;</li>
                 <li><strong>Conducted usability testing</strong>.</li>
@@ -639,18 +693,30 @@
                 <p class="cv-job-title"><strong>Lead UX/UI Designer</strong> at Naya, Dubai UAE (office)</p>
                 <p class="cv-job-dates">December 2020 – November 2021 · 1 year</p>
               </div>
-              <ul class="cv-list">
+              <ul class="cv-list" data-for="lead">
                 <li>Managed a team of 2 designers;</li>
+                <li>Mentored juniors;</li>
+                <li>Developed the design system;</li>
                 <li>Conducted UX research at all stages;</li>
                 <li>Ran competitor analysis;</li>
                 <li>Designed and tested an interactive prototype;</li>
                 <li>Created the UI design for the mobile application;</li>
                 <li>Designed the web version of the mobile application;</li>
-                <li>Developed design system;</li>
+                <li>Created the branding for the program;</li>
+                <li>Supported the development process;</li>
+                <li>Supported the QA team.</li>
+              </ul>
+              <ul class="cv-list" data-for="senior">
+                <li>Conducted UX research at all stages;</li>
+                <li>Ran competitor analysis;</li>
+                <li>Designed and tested an interactive prototype;</li>
+                <li>Created the UI design for the mobile application;</li>
+                <li>Designed the web version of the mobile application;</li>
+                <li>Developed the design system;</li>
                 <li>Created the branding for the program;</li>
                 <li>Supported the development process;</li>
                 <li>Supported the QA team;</li>
-                <li>Mentored juniors.</li>
+                <li>Managed a team of 2 designers and mentored juniors.</li>
               </ul>
             </div>
 
@@ -688,16 +754,27 @@
 
           <section class="cv-card">
             <h2>Skills</h2>
-            <ul class="cv-list">
+            <ul class="cv-list" data-for="lead">
               <li><strong>Design team management</strong> (hiring and onboarding, personal development plan, mentoring, task management, 1-to-1s and team calls; Scrum meetings &mdash; sprint planning, reviews, retrospectives; Kanban board and backlog refinement)</li>
-              <li><strong>Discovery &amp; Research</strong> (UX strategy, interviews, surveys, usability testing, early and post-launch research, A/B testing, user personas, CJM customer journey map, user flows, information architecture)</li>
-              <li><strong>Market analysis</strong> (direct/indirect competitor analysis, comparative analysis, SWOT)</li>
               <li><strong>Collaboration with cross functional teams</strong> (collaboration with devs, brainstorms and workshops with PO, task tracking with PM, aligning with marketing, delivering to client)</li>
+              <li><strong>Discovery &amp; Research</strong> (UX strategy, interviews, surveys, usability testing, early and post-launch research, A/B testing, user personas, CJM customer journey map, user flows, information architecture)</li>
               <li><strong>Design system architecture</strong> (architecture, variables, tokens, components, layouts)</li>
               <li><strong>Analytics</strong> (Amplitude, Mixpanel, Hotjar, PostHog, Maze)</li>
+              <li><strong>Market analysis</strong> (direct/indirect competitor analysis, comparative analysis, SWOT)</li>
               <li><strong>Prototypes</strong> (lo-fi wireframes and hi-fi mockups, Figma and Claude Code prototypes)</li>
               <li><strong>Generative AI tools</strong> (Claude Design, Claude Code, Skills)</li>
               <li><strong>Web and app development</strong> (websites and mobile apps built and shipped to the App Store with Claude Code)</li>
+            </ul>
+            <ul class="cv-list" data-for="senior">
+              <li><strong>Discovery &amp; Research</strong> (UX strategy, interviews, surveys, usability testing, early and post-launch research, A/B testing, user personas, CJM customer journey map, user flows, information architecture)</li>
+              <li><strong>Prototypes</strong> (lo-fi wireframes and hi-fi mockups, Figma and Claude Code prototypes)</li>
+              <li><strong>Design system architecture</strong> (architecture, variables, tokens, components, layouts)</li>
+              <li><strong>Analytics</strong> (Amplitude, Mixpanel, Hotjar, PostHog, Maze)</li>
+              <li><strong>Generative AI tools</strong> (Claude Design, Claude Code, Skills)</li>
+              <li><strong>Web and app development</strong> (websites and mobile apps built and shipped to the App Store with Claude Code)</li>
+              <li><strong>Market analysis</strong> (direct/indirect competitor analysis, comparative analysis, SWOT)</li>
+              <li><strong>Collaboration with cross functional teams</strong> (collaboration with devs, brainstorms and workshops with PO, task tracking with PM, aligning with marketing, delivering to client)</li>
+              <li><strong>Design team management</strong> (hiring and onboarding, personal development plan, mentoring, task management, 1-to-1s and team calls; Scrum meetings &mdash; sprint planning, reviews, retrospectives; Kanban board and backlog refinement)</li>
             </ul>
           </section>
 
@@ -711,16 +788,27 @@
 
           <section class="cv-card">
             <h2>Certificates</h2>
-            <ul class="cv-list cv-certs">
-              <li><a href="https://www.coursera.org/account/accomplishments/specialization/ZS5LEYOCE1D2" target="_blank" rel="noopener">Google AI Professional Certificate</a></li>
+            <ul class="cv-list cv-certs" data-for="lead">
               <li><a href="https://drive.google.com/file/d/1vfvSVgFycKpOeS7xzKwGZEfd-hzSlywD/view?usp=sharing" target="_blank" rel="noopener">Leadership Academy Advanced</a></li>
               <li><a href="https://drive.google.com/file/d/10PoQzkz_ZMVMfMS3wsmqhrIoaGRieUHt/view?usp=sharing" target="_blank" rel="noopener">Leadership Academy Core</a></li>
+              <li><a href="https://coursera.org/share/fe54a8c59f20699e9559604ca77fd1fc" target="_blank" rel="noopener">Agile Project Management</a></li>
+              <li><a href="https://www.coursera.org/account/accomplishments/specialization/ZS5LEYOCE1D2" target="_blank" rel="noopener">Google AI Professional Certificate</a></li>
               <li><a href="https://coursera.org/share/b449a7e4005413376c15272ecd80ad99" target="_blank" rel="noopener">Conduct UX Research and Test Early Concepts</a></li>
               <li><a href="https://coursera.org/share/959355f5215336a74b708b78d7011276" target="_blank" rel="noopener">Create High-Fidelity Designs and Prototypes in Figma</a></li>
-              <li><a href="https://coursera.org/share/fe54a8c59f20699e9559604ca77fd1fc" target="_blank" rel="noopener">Agile Project Management</a></li>
               <li><a href="https://coursera.org/share/15c56908fe6003ae4a99c5088babe1ec" target="_blank" rel="noopener">Start the UX Design Process</a></li>
               <li><a href="https://coursera.org/share/8380a9f1ebf202ed7c9e352e0c82a40d" target="_blank" rel="noopener">Build Wireframes and Low-Fidelity Prototypes</a></li>
               <li><a href="https://coursera.org/share/8912c8180f453adbe39e8b1c917fb48c" target="_blank" rel="noopener">Build Dynamic User Interfaces (UI) for Websites</a></li>
+            </ul>
+            <ul class="cv-list cv-certs" data-for="senior">
+              <li><a href="https://www.coursera.org/account/accomplishments/specialization/ZS5LEYOCE1D2" target="_blank" rel="noopener">Google AI Professional Certificate</a></li>
+              <li><a href="https://coursera.org/share/b449a7e4005413376c15272ecd80ad99" target="_blank" rel="noopener">Conduct UX Research and Test Early Concepts</a></li>
+              <li><a href="https://coursera.org/share/959355f5215336a74b708b78d7011276" target="_blank" rel="noopener">Create High-Fidelity Designs and Prototypes in Figma</a></li>
+              <li><a href="https://coursera.org/share/15c56908fe6003ae4a99c5088babe1ec" target="_blank" rel="noopener">Start the UX Design Process</a></li>
+              <li><a href="https://coursera.org/share/8380a9f1ebf202ed7c9e352e0c82a40d" target="_blank" rel="noopener">Build Wireframes and Low-Fidelity Prototypes</a></li>
+              <li><a href="https://coursera.org/share/8912c8180f453adbe39e8b1c917fb48c" target="_blank" rel="noopener">Build Dynamic User Interfaces (UI) for Websites</a></li>
+              <li><a href="https://coursera.org/share/fe54a8c59f20699e9559604ca77fd1fc" target="_blank" rel="noopener">Agile Project Management</a></li>
+              <li><a href="https://drive.google.com/file/d/1vfvSVgFycKpOeS7xzKwGZEfd-hzSlywD/view?usp=sharing" target="_blank" rel="noopener">Leadership Academy Advanced</a></li>
+              <li><a href="https://drive.google.com/file/d/10PoQzkz_ZMVMfMS3wsmqhrIoaGRieUHt/view?usp=sharing" target="_blank" rel="noopener">Leadership Academy Core</a></li>
             </ul>
             <p class="cv-certs-note">Credentials in LinkedIn</p>
           </section>
@@ -819,6 +907,51 @@
       if (!el) return;
       el.textContent = '+' + out.join(' ');
       el.href = 'tel:+' + digits;
+    })();
+
+    // ——— LEAD / SENIOR ———
+    // One attribute on <body> picks the résumé; the CSS hides the other one's
+    // lines, on screen and in print alike. The address keeps the choice, so a
+    // refresh or a copied link opens the same one.
+    (function () {
+      var body = document.body;
+      var tabs = [].slice.call(document.querySelectorAll('[data-tab]'));
+      var CV = {
+        lead:   { title: 'Lead Product Designer',   pdf: 'CV_Yurii_Lead_Product_Designer.pdf' },
+        senior: { title: 'Senior Product Designer', pdf: 'CV_Yurii_Senior_Product_Designer.pdf' }
+      };
+
+      function show(k) {
+        body.dataset.cv = k;
+        tabs.forEach(function (b) {
+          var on = b.dataset.tab === k;
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+          b.tabIndex = on ? 0 : -1;
+        });
+        document.getElementById('cvContainer').setAttribute('aria-labelledby', 'tab-' + k);
+        document.querySelectorAll('.js-pdf').forEach(function (a) { a.setAttribute('href', '../assets/' + CV[k].pdf); });
+        // the printed file takes its title from here
+        document.title = 'Yurii Fokin — ' + CV[k].title;
+      }
+      function pick(k) {
+        show(k);
+        try {
+          var u = new URL(location.href);
+          u.searchParams.set('cv', k);
+          history.replaceState(null, '', u);
+        } catch (e) {}
+      }
+
+      tabs.forEach(function (b, i) {
+        b.addEventListener('click', function () { pick(b.dataset.tab); });
+        b.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          var next = tabs[(i + 1) % tabs.length];   // two tabs: either arrow is the other one
+          pick(next.dataset.tab);
+          next.focus();
+        });
+      });
+      show((location.search.match(/[?&]cv=(lead|senior)\b/) || [])[1] || 'lead');
     })();
 
     // ——— A4 PREVIEW ———
