@@ -13,8 +13,9 @@
 # result is a single A4 page, and only when both pass replaces the published
 # files. A CV that has outgrown one page fails here instead of shipping as two.
 #
-# CV_Yurii_Designer.pdf is the address already out in sent applications: it is a
-# copy of the Senior CV and must stay.
+# CV_Yurii_Designer.pdf is the address already out in sent applications. It must
+# stay, and it is not rebuilt here: it names Luxoft as Lead, as those applications
+# do, while the Senior CV now says Senior.
 
 set -e
 
@@ -80,5 +81,3 @@ for cv in lead senior; do
   mv "$TMP/${FILES[$cv]}" "$OUT/${FILES[$cv]}"
   print "  wrote $OUT/${FILES[$cv]} ($(du -h "$OUT/${FILES[$cv]}" | cut -f1))"
 done
-cp "$OUT/${FILES[senior]}" "$OUT/CV_Yurii_Designer.pdf"
-print "  wrote $OUT/CV_Yurii_Designer.pdf (the old address, same as Senior)"
